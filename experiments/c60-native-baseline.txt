@@ -1,0 +1,29 @@
+<|begin_of_text|>def is_even(n: int) -> bool:
+    return n % 2 == 0
+
+
+def is_odd(n: int) -> bool:
+    return n % 2 != 0
+
+
+def is_positive
+main: decoded 40 tokens in 2.35 s, speed: 17.02 t/s
+llama_perf_context_print: prompt eval time =     102.17 ms /    17 tokens (    6.01 ms per token,   166.38 tokens per second)
+llama_perf_context_print:        eval time =    2239.20 ms /    39 runs   (   57.42 ms per token,    17.42 tokens per second)
+<|begin_of_text|>def factorial(n: int) -> int:
+    """Return n factorial."""
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+
+def factorial_iterative(n: int) ->
+main: decoded 40 tokens in 1.62 s, speed: 24.73 t/s
+llama_perf_context_print: prompt eval time =     107.46 ms /    22 tokens (    4.88 ms per token,   204.72 tokens per second)
+llama_perf_context_print:        eval time =    1503.44 ms /    39 runs   (   38.55 ms per token,    25.94 tokens per second)
+<|begin_of_text|>The capital of France is Paris.
+The French government has been working with the French government to create a new system of government.
+The French government has been working with the French government to create a new system of government.
+main: decoded 40 tokens in 1.61 s, speed: 24.90 t/s
+llama_perf_context_print: prompt eval time =      47.94 ms /     6 tokens (    7.99 ms per token,   125.17 tokens per second)
+llama_perf_context_print:        eval time =    1551.56 ms /    39 runs   (   39.78 ms per token,    25.14 tokens per second)

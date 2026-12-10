@@ -1,0 +1,14 @@
+{
+  "block_tokens": 32,
+  "resident_pages": 12,
+  "planted_periodic": {
+    "recent": 0.6078622110322728,
+    "ema_shell": 0.9732633325703822,
+    "shell_sam": 0.9977719443808651
+  },
+  "random_distant": {
+    "recent": 0.6680197127489128,
+    "ema_shell": 0.6747038796063173,
+    "shell_sam": 0.6747038796063173
+  }
+}

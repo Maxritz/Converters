@@ -1,0 +1,2 @@
+First divergence at generated token index 6
+Audit no-rollback replay: clean_serial=504 clean_batch=504 live_serial=504 live_batch=1865 audited_batch_size=1

@@ -1,0 +1,188 @@
+{
+  "layer": 0,
+  "routed_experts": 16,
+  "fit": 384,
+  "test": 64,
+  "rows": [
+    {
+      "shape": "dense",
+      "layout": "native_order",
+      "neurons": 96,
+      "median_ms": 1.11630096875,
+      "relative_l2": 0.0,
+      "repeats_ms": [
+        1.11630096875,
+        1.17910590625,
+        1.101023421875
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "consecutive",
+      "neurons": 12,
+      "median_ms": 0.601171296875,
+      "relative_l2": 0.9163753986358643,
+      "repeats_ms": [
+        0.59414975,
+        0.601171296875,
+        0.663457890625
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "consecutive",
+      "neurons": 24,
+      "median_ms": 1.152291171875,
+      "relative_l2": 0.8137515187263489,
+      "repeats_ms": [
+        1.090791078125,
+        1.222759015625,
+        1.152291171875
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "consecutive",
+      "neurons": 36,
+      "median_ms": 1.5450401875,
+      "relative_l2": 0.7286364436149597,
+      "repeats_ms": [
+        1.5450401875,
+        1.52316096875,
+        1.780194140625
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "consecutive",
+      "neurons": 48,
+      "median_ms": 2.15429375,
+      "relative_l2": 0.645419180393219,
+      "repeats_ms": [
+        2.15429375,
+        2.240089171875,
+        2.1352688125
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coactivation",
+      "neurons": 12,
+      "median_ms": 0.61697565625,
+      "relative_l2": 0.909336507320404,
+      "repeats_ms": [
+        0.61697565625,
+        0.687439578125,
+        0.60373371875
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coactivation",
+      "neurons": 24,
+      "median_ms": 1.1227754375,
+      "relative_l2": 0.8190691471099854,
+      "repeats_ms": [
+        1.1227754375,
+        1.122429734375,
+        1.24245984375
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coarse",
+      "neurons": 24,
+      "median_ms": 1.361130046875,
+      "relative_l2": 0.8266322016716003,
+      "repeats_ms": [
+        1.45615765625,
+        1.361130046875,
+        1.266874578125
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coactivation",
+      "neurons": 36,
+      "median_ms": 1.5991151875,
+      "relative_l2": 0.7299922108650208,
+      "repeats_ms": [
+        1.5991151875,
+        1.7689965,
+        1.58058075
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coarse",
+      "neurons": 36,
+      "median_ms": 1.733667046875,
+      "relative_l2": 0.7562885880470276,
+      "repeats_ms": [
+        1.728120828125,
+        1.745098296875,
+        1.733667046875
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coactivation",
+      "neurons": 48,
+      "median_ms": 2.0280949375,
+      "relative_l2": 0.6428423523902893,
+      "repeats_ms": [
+        2.0280949375,
+        2.178465453125,
+        1.980690296875
+      ]
+    },
+    {
+      "shape": "oloid",
+      "layout": "rim_neighbors",
+      "neurons": 12,
+      "median_ms": 0.609772453125,
+      "relative_l2": 0.8935261964797974,
+      "repeats_ms": [
+        0.608046796875,
+        0.71130021875,
+        0.609772453125
+      ]
+    },
+    {
+      "shape": "oloid",
+      "layout": "rim_neighbors",
+      "neurons": 24,
+      "median_ms": 1.138165890625,
+      "relative_l2": 0.8025948405265808,
+      "repeats_ms": [
+        1.138165890625,
+        1.239178234375,
+        1.051117
+      ]
+    },
+    {
+      "shape": "oloid",
+      "layout": "rim_neighbors",
+      "neurons": 36,
+      "median_ms": 1.65027159375,
+      "relative_l2": 0.7186694741249084,
+      "repeats_ms": [
+        1.637180078125,
+        1.65027159375,
+        1.752532625
+      ]
+    },
+    {
+      "shape": "oloid",
+      "layout": "rim_neighbors",
+      "neurons": 48,
+      "median_ms": 2.126493765625,
+      "relative_l2": 0.6328907012939453,
+      "repeats_ms": [
+        2.006624,
+        2.126493765625,
+        2.17216609375
+      ]
+    }
+  ]
+}

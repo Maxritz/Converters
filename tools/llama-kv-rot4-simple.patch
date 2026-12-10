@@ -1,0 +1,25 @@
+--- a/examples/simple/simple.cpp
++++ b/examples/simple/simple.cpp
+@@ -118,6 +118,14 @@
+     // initialize the context
+ 
+     llama_context_params ctx_params = llama_context_default_params();
++    ctx_params.n_threads = ctx_params.n_threads_batch = std::getenv("C60_THREADS") ? std::atoi(std::getenv("C60_THREADS")) : 4;
++    ctx_params.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
++    if (const char * mode=std::getenv("LLAMA_TEST_KV_CODEC")) {
++        const std::string m(mode);
++        if (m=="q8") ctx_params.type_k=ctx_params.type_v=GGML_TYPE_Q8_0;
++        if (m=="rot4") ctx_params.type_k=ctx_params.type_v=GGML_TYPE_ROT4_KV;
++        if (m=="v-only") {ctx_params.type_k=GGML_TYPE_Q8_0;ctx_params.type_v=GGML_TYPE_ROT4_KV;}
++    }
+     // n_ctx is the context size
+     ctx_params.n_ctx = n_prompt + n_predict - 1;
+     // n_batch is the maximum number of tokens that can be processed in a single call to llama_decode
+@@ -193,6 +201,7 @@
+         // sample the next token
+         {
+             new_token_id = llama_sampler_sample(smpl, ctx, -1);
++            fprintf(stderr, "C60_TOKEN %d\n", new_token_id);
+ 
+             // is it an end of generation?
+             if (llama_vocab_is_eog(vocab, new_token_id)) {

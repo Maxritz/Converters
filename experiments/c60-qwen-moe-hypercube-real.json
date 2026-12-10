@@ -1,0 +1,721 @@
+{
+  "layer": 0,
+  "routed_experts": 16,
+  "fit": 384,
+  "test": 64,
+  "inputs": "captured",
+  "fit_documents": [
+    "fit-austen-emma.f32",
+    "fit-chesterton-brown.f32"
+  ],
+  "test_documents": [
+    "test-melville-moby_dick.f32",
+    "test-shakespeare-hamlet.f32"
+  ],
+  "rows": [
+    {
+      "shape": "dense",
+      "neurons": 96,
+      "median_ms": 1.309565640625,
+      "relative_l2": 0.0,
+      "repeats_ms": [
+        1.309565640625,
+        1.120509515625,
+        1.375915140625
+      ]
+    },
+    {
+      "shape": "flat_learned_loop",
+      "neurons": 26,
+      "median_ms": 1.12934825,
+      "relative_l2": 0.6959013342857361,
+      "repeats_ms": [
+        1.166590359375,
+        1.12934825,
+        1.119277234375
+      ]
+    },
+    {
+      "shape": "flat_learned_batch",
+      "neurons": 26,
+      "median_ms": 1.133039484375,
+      "relative_l2": 0.6959013342857361,
+      "repeats_ms": [
+        1.133039484375,
+        1.282657,
+        0.872315765625
+      ]
+    },
+    {
+      "shape": "flat_scalar_batch",
+      "neurons": 26,
+      "median_ms": 0.913289359375,
+      "relative_l2": 0.7080952525138855,
+      "repeats_ms": [
+        0.913289359375,
+        1.107308265625,
+        0.879586890625
+      ]
+    },
+    {
+      "shape": "flat_learned_loop",
+      "neurons": 47,
+      "median_ms": 2.0860650625,
+      "relative_l2": 0.5385137796401978,
+      "repeats_ms": [
+        2.41739621875,
+        1.9098233125,
+        2.0860650625
+      ]
+    },
+    {
+      "shape": "flat_learned_batch",
+      "neurons": 47,
+      "median_ms": 1.77282303125,
+      "relative_l2": 0.5385137796401978,
+      "repeats_ms": [
+        1.77282303125,
+        1.611253328125,
+        1.89095925
+      ]
+    },
+    {
+      "shape": "flat_scalar_batch",
+      "neurons": 47,
+      "median_ms": 1.8570650625,
+      "relative_l2": 0.5518307089805603,
+      "repeats_ms": [
+        1.8570650625,
+        2.313950203125,
+        1.564394546875
+      ]
+    },
+    {
+      "shape": "flat_learned_loop",
+      "neurons": 68,
+      "median_ms": 2.81465259375,
+      "relative_l2": 0.37144550681114197,
+      "repeats_ms": [
+        2.81465259375,
+        3.63224615625,
+        2.74930071875
+      ]
+    },
+    {
+      "shape": "flat_learned_batch",
+      "neurons": 68,
+      "median_ms": 2.507482421875,
+      "relative_l2": 0.37144553661346436,
+      "repeats_ms": [
+        2.739503375,
+        2.348330640625,
+        2.507482421875
+      ]
+    },
+    {
+      "shape": "flat_scalar_batch",
+      "neurons": 68,
+      "median_ms": 2.49596846875,
+      "relative_l2": 0.398130863904953,
+      "repeats_ms": [
+        2.526182359375,
+        2.49596846875,
+        2.313469703125
+      ]
+    },
+    {
+      "shape": "sphere_learned_loop",
+      "neurons": 26,
+      "median_ms": 1.203315734375,
+      "relative_l2": 0.6889315247535706,
+      "repeats_ms": [
+        1.114152765625,
+        1.203315734375,
+        1.35904653125
+      ]
+    },
+    {
+      "shape": "sphere_learned_batch",
+      "neurons": 26,
+      "median_ms": 0.910373265625,
+      "relative_l2": 0.6889315247535706,
+      "repeats_ms": [
+        1.0221651875,
+        0.8293034375,
+        0.910373265625
+      ]
+    },
+    {
+      "shape": "sphere_scalar_batch",
+      "neurons": 26,
+      "median_ms": 1.098771421875,
+      "relative_l2": 0.7336757183074951,
+      "repeats_ms": [
+        1.098771421875,
+        1.39436678125,
+        0.886941140625
+      ]
+    },
+    {
+      "shape": "sphere_learned_loop",
+      "neurons": 47,
+      "median_ms": 2.121042546875,
+      "relative_l2": 0.5316034555435181,
+      "repeats_ms": [
+        2.2299798125,
+        2.073400125,
+        2.121042546875
+      ]
+    },
+    {
+      "shape": "sphere_learned_batch",
+      "neurons": 47,
+      "median_ms": 1.69035465625,
+      "relative_l2": 0.5316034555435181,
+      "repeats_ms": [
+        1.88343559375,
+        1.6536453125,
+        1.69035465625
+      ]
+    },
+    {
+      "shape": "sphere_scalar_batch",
+      "neurons": 47,
+      "median_ms": 2.006525703125,
+      "relative_l2": 0.5942447185516357,
+      "repeats_ms": [
+        2.006525703125,
+        1.91805646875,
+        2.181593484375
+      ]
+    },
+    {
+      "shape": "sphere_learned_loop",
+      "neurons": 68,
+      "median_ms": 3.141634671875,
+      "relative_l2": 0.36789509654045105,
+      "repeats_ms": [
+        3.31626909375,
+        3.141634671875,
+        2.70697278125
+      ]
+    },
+    {
+      "shape": "sphere_learned_batch",
+      "neurons": 68,
+      "median_ms": 2.731046234375,
+      "relative_l2": 0.36789509654045105,
+      "repeats_ms": [
+        2.731046234375,
+        2.77653553125,
+        2.447137546875
+      ]
+    },
+    {
+      "shape": "sphere_scalar_batch",
+      "neurons": 68,
+      "median_ms": 2.5385178125,
+      "relative_l2": 0.4312130808830261,
+      "repeats_ms": [
+        2.5385178125,
+        3.006212609375,
+        2.293427890625
+      ]
+    },
+    {
+      "shape": "torus_learned_loop",
+      "neurons": 26,
+      "median_ms": 1.1488990625,
+      "relative_l2": 0.7012872099876404,
+      "repeats_ms": [
+        1.1488990625,
+        1.2821915625,
+        1.070676625
+      ]
+    },
+    {
+      "shape": "torus_learned_batch",
+      "neurons": 26,
+      "median_ms": 1.05335903125,
+      "relative_l2": 0.7012872099876404,
+      "repeats_ms": [
+        1.05335903125,
+        0.89752303125,
+        1.07655284375
+      ]
+    },
+    {
+      "shape": "torus_scalar_batch",
+      "neurons": 26,
+      "median_ms": 1.09340790625,
+      "relative_l2": 0.7075425386428833,
+      "repeats_ms": [
+        1.337114421875,
+        1.09340790625,
+        0.923705671875
+      ]
+    },
+    {
+      "shape": "torus_learned_loop",
+      "neurons": 47,
+      "median_ms": 1.98468140625,
+      "relative_l2": 0.5215258002281189,
+      "repeats_ms": [
+        1.98468140625,
+        2.374168484375,
+        1.93475984375
+      ]
+    },
+    {
+      "shape": "torus_learned_batch",
+      "neurons": 47,
+      "median_ms": 1.633570921875,
+      "relative_l2": 0.5215258002281189,
+      "repeats_ms": [
+        1.789671875,
+        1.633570921875,
+        1.583721984375
+      ]
+    },
+    {
+      "shape": "torus_scalar_batch",
+      "neurons": 47,
+      "median_ms": 1.691320421875,
+      "relative_l2": 0.5748106837272644,
+      "repeats_ms": [
+        1.649387953125,
+        1.691320421875,
+        1.829826609375
+      ]
+    },
+    {
+      "shape": "torus_learned_loop",
+      "neurons": 68,
+      "median_ms": 2.978920328125,
+      "relative_l2": 0.3686921000480652,
+      "repeats_ms": [
+        2.978920328125,
+        4.748052265625,
+        2.7133028125
+      ]
+    },
+    {
+      "shape": "torus_learned_batch",
+      "neurons": 68,
+      "median_ms": 2.322898609375,
+      "relative_l2": 0.3686921000480652,
+      "repeats_ms": [
+        2.837148875,
+        2.322898609375,
+        2.29032459375
+      ]
+    },
+    {
+      "shape": "torus_scalar_batch",
+      "neurons": 68,
+      "median_ms": 2.787776375,
+      "relative_l2": 0.41637054085731506,
+      "repeats_ms": [
+        2.787776375,
+        3.324960125,
+        2.389553203125
+      ]
+    },
+    {
+      "shape": "coactivation_learned_loop",
+      "neurons": 26,
+      "median_ms": 1.423660390625,
+      "relative_l2": 0.6662281155586243,
+      "repeats_ms": [
+        1.169729875,
+        1.423660390625,
+        1.551817671875
+      ]
+    },
+    {
+      "shape": "coactivation_learned_batch",
+      "neurons": 26,
+      "median_ms": 1.08065490625,
+      "relative_l2": 0.6662281155586243,
+      "repeats_ms": [
+        1.08065490625,
+        1.09784475,
+        0.93460115625
+      ]
+    },
+    {
+      "shape": "coactivation_scalar_batch",
+      "neurons": 26,
+      "median_ms": 1.008834296875,
+      "relative_l2": 0.7087327837944031,
+      "repeats_ms": [
+        1.008834296875,
+        1.12978528125,
+        0.922944171875
+      ]
+    },
+    {
+      "shape": "coactivation_learned_loop",
+      "neurons": 47,
+      "median_ms": 1.992020765625,
+      "relative_l2": 0.5179119110107422,
+      "repeats_ms": [
+        1.992020765625,
+        2.0160179375,
+        1.926113234375
+      ]
+    },
+    {
+      "shape": "coactivation_learned_batch",
+      "neurons": 47,
+      "median_ms": 1.56181284375,
+      "relative_l2": 0.5179119110107422,
+      "repeats_ms": [
+        1.680018125,
+        1.476251359375,
+        1.56181284375
+      ]
+    },
+    {
+      "shape": "coactivation_scalar_batch",
+      "neurons": 47,
+      "median_ms": 1.8238570625,
+      "relative_l2": 0.5602889657020569,
+      "repeats_ms": [
+        1.727989390625,
+        1.8416764375,
+        1.8238570625
+      ]
+    },
+    {
+      "shape": "coactivation_learned_loop",
+      "neurons": 68,
+      "median_ms": 2.895234890625,
+      "relative_l2": 0.36013302206993103,
+      "repeats_ms": [
+        2.895234890625,
+        2.80722453125,
+        3.5126819375
+      ]
+    },
+    {
+      "shape": "coactivation_learned_batch",
+      "neurons": 68,
+      "median_ms": 2.8041093125,
+      "relative_l2": 0.36013302206993103,
+      "repeats_ms": [
+        2.8041093125,
+        2.887683953125,
+        2.29413959375
+      ]
+    },
+    {
+      "shape": "coactivation_scalar_batch",
+      "neurons": 68,
+      "median_ms": 2.60838103125,
+      "relative_l2": 0.41170942783355713,
+      "repeats_ms": [
+        2.60838103125,
+        2.18024159375,
+        2.68399365625
+      ]
+    },
+    {
+      "shape": "hypercube7_learned_loop",
+      "neurons": 26,
+      "median_ms": 1.42753621875,
+      "relative_l2": 0.6789714694023132,
+      "repeats_ms": [
+        1.245111609375,
+        2.51461390625,
+        1.42753621875
+      ]
+    },
+    {
+      "shape": "hypercube7_learned_batch",
+      "neurons": 26,
+      "median_ms": 0.966797734375,
+      "relative_l2": 0.6789714694023132,
+      "repeats_ms": [
+        1.0054566875,
+        0.945428625,
+        0.966797734375
+      ]
+    },
+    {
+      "shape": "hypercube7_scalar_batch",
+      "neurons": 26,
+      "median_ms": 0.958999671875,
+      "relative_l2": 0.6968976259231567,
+      "repeats_ms": [
+        1.028559015625,
+        0.958999671875,
+        0.901536625
+      ]
+    },
+    {
+      "shape": "hypercube7_learned_loop",
+      "neurons": 47,
+      "median_ms": 2.07615984375,
+      "relative_l2": 0.5278506875038147,
+      "repeats_ms": [
+        2.07615984375,
+        1.870039703125,
+        2.26586340625
+      ]
+    },
+    {
+      "shape": "hypercube7_learned_batch",
+      "neurons": 47,
+      "median_ms": 1.57906553125,
+      "relative_l2": 0.5278506875038147,
+      "repeats_ms": [
+        2.162995640625,
+        1.569318515625,
+        1.57906553125
+      ]
+    },
+    {
+      "shape": "hypercube7_scalar_batch",
+      "neurons": 47,
+      "median_ms": 1.858152875,
+      "relative_l2": 0.5799799561500549,
+      "repeats_ms": [
+        1.858152875,
+        1.579877515625,
+        1.939207625
+      ]
+    },
+    {
+      "shape": "hypercube7_learned_loop",
+      "neurons": 68,
+      "median_ms": 2.855806625,
+      "relative_l2": 0.37072399258613586,
+      "repeats_ms": [
+        2.855806625,
+        3.573825296875,
+        2.79683228125
+      ]
+    },
+    {
+      "shape": "hypercube7_learned_batch",
+      "neurons": 68,
+      "median_ms": 2.44659878125,
+      "relative_l2": 0.37072399258613586,
+      "repeats_ms": [
+        2.44659878125,
+        2.70205703125,
+        2.389170828125
+      ]
+    },
+    {
+      "shape": "hypercube7_scalar_batch",
+      "neurons": 68,
+      "median_ms": 2.49848384375,
+      "relative_l2": 0.43311017751693726,
+      "repeats_ms": [
+        2.49848384375,
+        2.725977265625,
+        2.384402546875
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_learned_loop",
+      "neurons": 26,
+      "median_ms": 1.618716203125,
+      "relative_l2": 0.6829313635826111,
+      "repeats_ms": [
+        1.618716203125,
+        1.993026828125,
+        1.20750134375
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_learned_batch",
+      "neurons": 26,
+      "median_ms": 1.061875796875,
+      "relative_l2": 0.6829313039779663,
+      "repeats_ms": [
+        1.172596765625,
+        1.061875796875,
+        0.917267625
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_scalar_batch",
+      "neurons": 26,
+      "median_ms": 0.94557425,
+      "relative_l2": 0.7201825976371765,
+      "repeats_ms": [
+        1.0249371875,
+        0.94557425,
+        0.92536690625
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_learned_loop",
+      "neurons": 47,
+      "median_ms": 1.970088140625,
+      "relative_l2": 0.542627215385437,
+      "repeats_ms": [
+        2.265740296875,
+        1.907731953125,
+        1.970088140625
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_learned_batch",
+      "neurons": 47,
+      "median_ms": 1.6851120625,
+      "relative_l2": 0.542627215385437,
+      "repeats_ms": [
+        1.679863515625,
+        1.795677484375,
+        1.6851120625
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_scalar_batch",
+      "neurons": 47,
+      "median_ms": 1.669573296875,
+      "relative_l2": 0.5679429769515991,
+      "repeats_ms": [
+        1.605373625,
+        1.694139109375,
+        1.669573296875
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_learned_loop",
+      "neurons": 68,
+      "median_ms": 2.981134265625,
+      "relative_l2": 0.39156264066696167,
+      "repeats_ms": [
+        2.981134265625,
+        2.798194125,
+        3.392692984375
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_learned_batch",
+      "neurons": 68,
+      "median_ms": 2.92785853125,
+      "relative_l2": 0.39156264066696167,
+      "repeats_ms": [
+        2.92785853125,
+        2.929668953125,
+        2.464258234375
+      ]
+    },
+    {
+      "shape": "hypercube7_gray_scalar_batch",
+      "neurons": 68,
+      "median_ms": 2.538055375,
+      "relative_l2": 0.4202516973018646,
+      "repeats_ms": [
+        2.538055375,
+        2.8743276875,
+        2.483371921875
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_learned_loop",
+      "neurons": 26,
+      "median_ms": 1.08633178125,
+      "relative_l2": 0.7010910511016846,
+      "repeats_ms": [
+        1.08633178125,
+        1.084088640625,
+        1.3322154375
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_learned_batch",
+      "neurons": 26,
+      "median_ms": 1.09842084375,
+      "relative_l2": 0.7010910511016846,
+      "repeats_ms": [
+        1.275043578125,
+        1.09842084375,
+        1.07185034375
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_scalar_batch",
+      "neurons": 26,
+      "median_ms": 0.990620453125,
+      "relative_l2": 0.741073489189148,
+      "repeats_ms": [
+        0.990620453125,
+        1.01565009375,
+        0.958389515625
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_learned_loop",
+      "neurons": 47,
+      "median_ms": 1.90966528125,
+      "relative_l2": 0.5285259485244751,
+      "repeats_ms": [
+        1.90966528125,
+        1.88085221875,
+        2.0439739375
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_learned_batch",
+      "neurons": 47,
+      "median_ms": 1.781267765625,
+      "relative_l2": 0.5285259485244751,
+      "repeats_ms": [
+        1.781267765625,
+        1.516672484375,
+        1.8203008125
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_scalar_batch",
+      "neurons": 47,
+      "median_ms": 1.7241410625,
+      "relative_l2": 0.6026384830474854,
+      "repeats_ms": [
+        1.573718125,
+        1.73857540625,
+        1.7241410625
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_learned_loop",
+      "neurons": 68,
+      "median_ms": 2.84008171875,
+      "relative_l2": 0.3690544068813324,
+      "repeats_ms": [
+        2.84008171875,
+        3.227314796875,
+        2.815082296875
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_learned_batch",
+      "neurons": 68,
+      "median_ms": 2.55943509375,
+      "relative_l2": 0.3690544068813324,
+      "repeats_ms": [
+        2.453971796875,
+        2.55943509375,
+        2.5852045
+      ]
+    },
+    {
+      "shape": "tensor_grid_7x13_scalar_batch",
+      "neurons": 68,
+      "median_ms": 2.651157125,
+      "relative_l2": 0.41180405020713806,
+      "repeats_ms": [
+        2.765684375,
+        2.651157125,
+        2.6290474375
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "train": [
+    "Once upon a time, a mouse found a door.", "The little dog wanted to play.",
+    "Mia walked down to the river and saw", "One day a child found a box under the bed.",
+    "The forest was quiet until", "A young bird sat on a branch and",
+    "Sam took a basket to the market and", "There was a small boat near the shore.",
+    "The farmer opened the gate and saw", "It started raining just before the picnic.",
+    "The moon was bright over the hills.", "Ben put on his shoes and ran outside."
+  ],
+  "test": [
+    "A turtle stood at the edge of the pond and", "After lunch, Rosie carried a glass of water to",
+    "Nobody knew why the bell rang at midnight.", "The baker pulled a loaf from the oven and",
+    "A windy morning blew the leaves across the path.", "Grandma sat by the window and told a story about",
+    "The goat pushed the fence with its nose.", "At the end of the tunnel, they found",
+    "The children built a shelter from sticks.", "A blue balloon floated above the town."
+  ]
+}

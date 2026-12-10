@@ -1,0 +1,4 @@
+llama_perf_context_print:        eval time =    1130.14 ms /    79 runs   (   14.31 ms per token,    69.90 tokens per second)
+4b85a94d79e40eac499b959cb96a86134fba8f552ccf2019997784288496949f  -
+llama_perf_context_print:        eval time =    1161.36 ms /    79 runs   (   14.70 ms per token,    68.02 tokens per second)
+4b85a94d79e40eac499b959cb96a86134fba8f552ccf2019997784288496949f  -

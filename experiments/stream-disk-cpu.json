@@ -1,0 +1,93 @@
+{
+  "file_bytes": 662953760,
+  "slots": 4,
+  "cache_payload_limit": 75497472,
+  "events": 336,
+  "gap_us": 100.0,
+  "trials": [
+    {
+      "trial": 0,
+      "policy": "demand",
+      "bytes_read": 12691832832,
+      "payload_loaded": 12683575296,
+      "speculative_reads": 0,
+      "speculative_hits": 0,
+      "demand_hits": 0,
+      "demand_loads": 672,
+      "unused_prefetches": 0,
+      "elapsed_ms": 31708.247333999905,
+      "demand_wait_ms": 31631.530818998952,
+      "request_digest": "143d6207722872db4cf9e0ce413d67b7e41fdd2106df4532df523682123b3e74"
+    },
+    {
+      "trial": 0,
+      "policy": "previous",
+      "bytes_read": 13522845696,
+      "payload_loaded": 13514047488,
+      "speculative_reads": 328,
+      "speculative_hits": 284,
+      "demand_hits": 16,
+      "demand_loads": 388,
+      "unused_prefetches": 44,
+      "elapsed_ms": 32920.06909099996,
+      "demand_wait_ms": 32777.02217599995,
+      "request_digest": "143d6207722872db4cf9e0ce413d67b7e41fdd2106df4532df523682123b3e74"
+    },
+    {
+      "trial": 1,
+      "policy": "previous",
+      "bytes_read": 13522845696,
+      "payload_loaded": 13514047488,
+      "speculative_reads": 328,
+      "speculative_hits": 284,
+      "demand_hits": 16,
+      "demand_loads": 388,
+      "unused_prefetches": 44,
+      "elapsed_ms": 33717.2096029999,
+      "demand_wait_ms": 33559.66872099839,
+      "request_digest": "143d6207722872db4cf9e0ce413d67b7e41fdd2106df4532df523682123b3e74"
+    },
+    {
+      "trial": 1,
+      "policy": "demand",
+      "bytes_read": 12691832832,
+      "payload_loaded": 12683575296,
+      "speculative_reads": 0,
+      "speculative_hits": 0,
+      "demand_hits": 0,
+      "demand_loads": 672,
+      "unused_prefetches": 0,
+      "elapsed_ms": 34355.409193000014,
+      "demand_wait_ms": 34279.869318002515,
+      "request_digest": "143d6207722872db4cf9e0ce413d67b7e41fdd2106df4532df523682123b3e74"
+    },
+    {
+      "trial": 2,
+      "policy": "demand",
+      "bytes_read": 12691832832,
+      "payload_loaded": 12683575296,
+      "speculative_reads": 0,
+      "speculative_hits": 0,
+      "demand_hits": 0,
+      "demand_loads": 672,
+      "unused_prefetches": 0,
+      "elapsed_ms": 39903.03463700002,
+      "demand_wait_ms": 39827.336246999264,
+      "request_digest": "143d6207722872db4cf9e0ce413d67b7e41fdd2106df4532df523682123b3e74"
+    },
+    {
+      "trial": 2,
+      "policy": "previous",
+      "bytes_read": 13522845696,
+      "payload_loaded": 13514047488,
+      "speculative_reads": 328,
+      "speculative_hits": 284,
+      "demand_hits": 16,
+      "demand_loads": 388,
+      "unused_prefetches": 44,
+      "elapsed_ms": 33566.97398000005,
+      "demand_wait_ms": 33432.626752003445,
+      "request_digest": "143d6207722872db4cf9e0ce413d67b7e41fdd2106df4532df523682123b3e74"
+    }
+  ]
+}

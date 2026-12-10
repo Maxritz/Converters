@@ -1,0 +1,14 @@
+{
+  "block": 3,
+  "target_readout_agreement": 0.9866666666666667,
+  "repeat_first": {
+    "windows": 69,
+    "mean_accepted_prefix": 1.0,
+    "mean_extra_accepted": 0.0
+  },
+  "latent": {
+    "windows": 69,
+    "mean_accepted_prefix": 1.0434782608695652,
+    "mean_extra_accepted": 0.043478260869565216
+  }
+}

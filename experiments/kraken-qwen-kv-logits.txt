@@ -1,0 +1,14 @@
+[f16 exit=0]
+logits-ref wrote 151936 floats to /tmp/qwen-moe/kraken-kv-ref-v1.bin
+[int8 exit=0]
+logits-diff max=0.84714 rms=0.20153 kl=0.0039903 argmax=315/315 same=1 ok
+[rot4 exit=1]
+logits-diff max=17.74412 rms=7.79444 kl=7.5882144 argmax=315/279 same=0 FAIL
+[turbo3 exit=1]
+logits-diff max=18.35093 rms=7.79976 kl=4.5501428 argmax=315/323 same=0 FAIL
+[prefill f16 exit=0]
+logits-ref wrote 151936 floats to /tmp/qwen-moe/kraken-prefill-ref.bin
+[prefill rot4 exit=1]
+logits-diff max=14.41047 rms=5.77035 kl=3.4313116 argmax=7407/264 same=0 FAIL
+[prefill turbo3 exit=1]
+logits-diff max=13.90479 rms=4.84595 kl=4.7315380 argmax=7407/279 same=0 FAIL

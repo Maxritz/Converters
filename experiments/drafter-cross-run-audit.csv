@@ -1,0 +1,15 @@
+arm,case,pairs,exact,speedup,accepted,proposed,eos_runs,rollbacks
+qwen3moe-trie,code,3,3,1.7325,81,81,0,0
+qwen3moe-trie,repeat,3,3,2.2242,108,108,0,0
+qwen3moe-trie,prose,1,0,0.9852,5,20,0,6
+qwen3moe-serial-prose,prose,3,3,0.7722,6,45,0,15
+qwen3moe-checkpoint-prose,prose,3,3,0.8465,0,36,0,12
+bonsai-trie,code,3,3,1.324,90,99,0,3
+bonsai-trie,repeat,3,3,1.442,102,102,0,0
+bonsai-trie,prose,3,3,0.7693,0,45,0,15
+qwen35-suffix,code,3,3,1.0577,54,87,0,15
+qwen35-suffix,repeat,3,3,2.4295,108,108,0,0
+qwen35-suffix,prose,3,3,1.7283,90,99,0,3
+rot4-raga-tala,code,3,3,0.8505,0,15,0,9
+rot4-raga-tala,repeat,3,3,0.9797,3,6,0,3
+rot4-raga-tala,prose,3,3,0.9681,12,18,0,6

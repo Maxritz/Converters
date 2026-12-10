@@ -1,0 +1,312 @@
+[
+  {
+    "trace": "kv-melville-trace.jsonl",
+    "tokens": 557,
+    "observer": {
+      "trace_ms": 5534.78,
+      "off_ms": 5170.09,
+      "matched_argmax": 557
+    },
+    "budgets": [
+      {
+        "pages": 4,
+        "fp16_kv_payload_bytes": 14680064,
+        "policies": {
+          "recent": {
+            "attention_mass": 0.9021009052064629,
+            "postfull_mass": 0.8728909177156174,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 14,
+            "miss_reloads": 0
+          },
+          "heavy_ema": {
+            "attention_mass": 0.9018686982046674,
+            "postfull_mass": 0.8725894275058274,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 14,
+            "miss_reloads": 0
+          },
+          "c_page_clock": {
+            "attention_mass": 0.8943709030520649,
+            "postfull_mass": 0.8628545279720287,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 14,
+            "miss_reloads": 0
+          },
+          "c_shifted": {
+            "attention_mass": 0.8954395556552962,
+            "postfull_mass": 0.8642420326340327,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 14,
+            "miss_reloads": 0
+          },
+          "h_anchor": {
+            "attention_mass": 0.8814144810771998,
+            "postfull_mass": 0.8460323204195802,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 14,
+            "miss_reloads": 0
+          },
+          "h_shifted": {
+            "attention_mass": 0.8939838575763012,
+            "postfull_mass": 0.8623520003962705,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 14,
+            "miss_reloads": 0
+          }
+        }
+      },
+      {
+        "pages": 8,
+        "fp16_kv_payload_bytes": 29360128,
+        "policies": {
+          "recent": {
+            "attention_mass": 0.9623574224057443,
+            "postfull_mass": 0.9303424733554816,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 10,
+            "miss_reloads": 0
+          },
+          "heavy_ema": {
+            "attention_mass": 0.9631636556193889,
+            "postfull_mass": 0.9318344065780738,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 10,
+            "miss_reloads": 0
+          },
+          "c_page_clock": {
+            "attention_mass": 0.9539313279533219,
+            "postfull_mass": 0.9147499995681064,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 10,
+            "miss_reloads": 0
+          },
+          "c_shifted": {
+            "attention_mass": 0.9551430923339309,
+            "postfull_mass": 0.9169923675415277,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 10,
+            "miss_reloads": 0
+          },
+          "h_anchor": {
+            "attention_mass": 0.9594545639856373,
+            "postfull_mass": 0.9249707386710969,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 10,
+            "miss_reloads": 0
+          },
+          "h_shifted": {
+            "attention_mass": 0.9626905718850992,
+            "postfull_mass": 0.9309589659136207,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 10,
+            "miss_reloads": 0
+          }
+        }
+      },
+      {
+        "pages": 12,
+        "fp16_kv_payload_bytes": 44040192,
+        "policies": {
+          "recent": {
+            "attention_mass": 0.989569004631958,
+            "postfull_mass": 0.9664157893641618,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 6,
+            "miss_reloads": 0
+          },
+          "heavy_ema": {
+            "attention_mass": 0.9898244029622978,
+            "postfull_mass": 0.9672380834104046,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 6,
+            "miss_reloads": 0
+          },
+          "c_page_clock": {
+            "attention_mass": 0.9873831740394963,
+            "postfull_mass": 0.9593781729479768,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 6,
+            "miss_reloads": 0
+          },
+          "c_shifted": {
+            "attention_mass": 0.9889224402872526,
+            "postfull_mass": 0.9643340764161853,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 6,
+            "miss_reloads": 0
+          },
+          "h_anchor": {
+            "attention_mass": 0.9882946240574504,
+            "postfull_mass": 0.9623127258959542,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 6,
+            "miss_reloads": 0
+          },
+          "h_shifted": {
+            "attention_mass": 0.9898244029622978,
+            "postfull_mass": 0.9672380834104046,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 6,
+            "miss_reloads": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "trace": "kv-hamlet-trace.jsonl",
+    "tokens": 623,
+    "observer": {
+      "trace_ms": 5932.03,
+      "off_ms": 5987.7,
+      "matched_argmax": 623
+    },
+    "budgets": [
+      {
+        "pages": 4,
+        "fp16_kv_payload_bytes": 14680064,
+        "policies": {
+          "recent": {
+            "attention_mass": 0.8924775033707862,
+            "postfull_mass": 0.8646737173737377,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 16,
+            "miss_reloads": 0
+          },
+          "heavy_ema": {
+            "attention_mass": 0.8923063555377203,
+            "postfull_mass": 0.8644583131313133,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 16,
+            "miss_reloads": 0
+          },
+          "c_page_clock": {
+            "attention_mass": 0.885665366757624,
+            "postfull_mass": 0.856100058565657,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 16,
+            "miss_reloads": 0
+          },
+          "c_shifted": {
+            "attention_mass": 0.884842397576244,
+            "postfull_mass": 0.8550642811919198,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 16,
+            "miss_reloads": 0
+          },
+          "h_anchor": {
+            "attention_mass": 0.8707415873675757,
+            "postfull_mass": 0.8373172008686867,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 16,
+            "miss_reloads": 0
+          },
+          "h_shifted": {
+            "attention_mass": 0.8838723304173357,
+            "postfull_mass": 0.8538433683838381,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 16,
+            "miss_reloads": 0
+          }
+        }
+      },
+      {
+        "pages": 8,
+        "fp16_kv_payload_bytes": 29360128,
+        "policies": {
+          "recent": {
+            "attention_mass": 0.9569093385393256,
+            "postfull_mass": 0.9268515837874659,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 12,
+            "miss_reloads": 0
+          },
+          "heavy_ema": {
+            "attention_mass": 0.9567014534349912,
+            "postfull_mass": 0.9264986889100817,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 12,
+            "miss_reloads": 0
+          },
+          "c_page_clock": {
+            "attention_mass": 0.9469002098715883,
+            "postfull_mass": 0.9098606105994534,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 12,
+            "miss_reloads": 0
+          },
+          "c_shifted": {
+            "attention_mass": 0.9438148114125207,
+            "postfull_mass": 0.9046229995912791,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 12,
+            "miss_reloads": 0
+          },
+          "h_anchor": {
+            "attention_mass": 0.9529233501284098,
+            "postfull_mass": 0.9200851783923704,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 12,
+            "miss_reloads": 0
+          },
+          "h_shifted": {
+            "attention_mass": 0.956271025409309,
+            "postfull_mass": 0.9257680168119896,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 12,
+            "miss_reloads": 0
+          }
+        }
+      },
+      {
+        "pages": 12,
+        "fp16_kv_payload_bytes": 44040192,
+        "policies": {
+          "recent": {
+            "attention_mass": 0.9863158805457466,
+            "postfull_mass": 0.9643297503765693,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 8,
+            "miss_reloads": 0
+          },
+          "heavy_ema": {
+            "attention_mass": 0.9860830699357952,
+            "postfull_mass": 0.963722884225941,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 8,
+            "miss_reloads": 0
+          },
+          "c_page_clock": {
+            "attention_mass": 0.9827078097431772,
+            "postfull_mass": 0.9549246118410046,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 8,
+            "miss_reloads": 0
+          },
+          "c_shifted": {
+            "attention_mass": 0.9817375375120383,
+            "postfull_mass": 0.9523954084937241,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 8,
+            "miss_reloads": 0
+          },
+          "h_anchor": {
+            "attention_mass": 0.9843361198394855,
+            "postfull_mass": 0.9591691189121334,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 8,
+            "miss_reloads": 0
+          },
+          "h_shifted": {
+            "attention_mass": 0.9862136211556994,
+            "postfull_mass": 0.9640631913807526,
+            "top_page_hit_rate": 1.0,
+            "evicted_pages": 8,
+            "miss_reloads": 0
+          }
+        }
+      }
+    ]
+  }
+]
