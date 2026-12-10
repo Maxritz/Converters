@@ -4,11 +4,13 @@
 #include <algorithm>
 #include <charconv>
 #include <chrono>
+#include <cmath>
 #include <iostream>
 #include <fstream>
 #include <map>
 #include <memory>
 #include <stdexcept>
+#include <sstream>
 #include <string_view>
 #include <vector>
 
@@ -18,10 +20,12 @@ struct Result {
     std::vector<llama_token> tokens;
     size_t checkpoint_bytes = 0;
     int replay_calls = 0;
+    int latent_checked = 0, latent_skipped = 0;
     int calls = 0, proposed = 0, accepted = 0, rollbacks = 0;
     bool eos = false;
     std::vector<Block> blocks;
     double ms = 0, prefill_ms = 0;
+    double save_ms = 0, verify_ms = 0, replay_ms = 0;
 };
 
 static std::vector<llama_token> draft(const std::vector<llama_token> & history, int limit) {
@@ -37,6 +41,47 @@ static std::vector<llama_token> draft(const std::vector<llama_token> & history, 
     return {};
 }
 
+// Exact short-period detection: require three complete observed cycles.
+static std::vector<llama_token> periodic_draft(const std::vector<llama_token> & h, int limit) {
+    const int n = h.size();
+    for (int p = 1; p <= std::min(16, n/3); ++p) {
+        if (!std::equal(h.end()-3*p, h.end()-p, h.end()-2*p)) continue;
+        std::vector<llama_token> result;
+        for (int i = 0; i < limit; ++i) result.push_back(h[n-p+i%p]);
+        return result;
+    }
+    return {};
+}
+
+// Variable-order Markov backoff over committed observations only.
+static std::vector<llama_token> markov_draft(const std::vector<llama_token> & h, int limit) {
+    auto context = h;
+    std::vector<llama_token> result;
+    while (static_cast<int>(result.size()) < limit) {
+        bool found = false;
+        for (int width = std::min<int>(8, context.size()); width >= 2; --width) {
+            std::map<llama_token, int> votes;
+            int total = 0;
+            for (int i = std::max(0, static_cast<int>(h.size())-256); i+width < static_cast<int>(h.size()); ++i) {
+                if (!std::equal(context.end()-width, context.end(), h.begin()+i)) continue;
+                ++votes[h[i+width]];
+                ++total;
+            }
+            if (total < 2) continue;
+            auto best = std::max_element(votes.begin(), votes.end(), [](const auto & a, const auto & b) {
+                return a.second < b.second;
+            });
+            if (best->second * 4 < total * 3) break;
+            result.push_back(best->first);
+            context.push_back(best->first);
+            found = true;
+            break;
+        }
+        if (!found) break;
+    }
+    return result;
+}
+
 // Suffix index: each context stores an ordered continuation trie.
 struct TrieNode {
     int visits = 0;
@@ -50,8 +95,10 @@ using Index = std::map<std::vector<llama_token>, TrieNode>;
 using PhraseBook = std::map<std::vector<llama_token>, std::vector<std::vector<llama_token>>>;
 
 static std::vector<llama_token> trie_draft(Index & index, size_t & indexed,
-        const std::vector<llama_token> & history, int limit, int depth, const PhraseBook & book, int confidence = 0) {
+        const std::vector<llama_token> & history, int limit, int depth, const PhraseBook & book, int confidence = 0, bool partial = false) {
     // Update only from accepted history, never from speculative KV entries.
+    // In partial mode insert shorter recent paths as an ephemeral lookup
+    // overlay. The durable trie still counts each full occurrence once.
     while (indexed + depth <= history.size()) {
         if (indexed >= 2) {
             std::vector<llama_token> path(history.begin() + indexed, history.begin() + indexed + depth);
@@ -65,9 +112,17 @@ static std::vector<llama_token> trie_draft(Index & index, size_t & indexed,
         if (confidence && width < static_cast<size_t>(confidence)) break;
         std::vector<llama_token> key(history.end() - width, history.end());
         auto it = index.find(key);
+        TrieNode overlay;
+        if (partial) {
+            if (it != index.end()) overlay = it->second;
+            for (size_t first = std::max(indexed, width); first < history.size(); ++first) {
+                if (!std::equal(key.begin(), key.end(), history.begin() + first - width)) continue;
+                overlay.insert({history.begin() + first, history.end()});
+            }
+        }
         auto prior = book.find(key);
-        if (it == index.end() && prior == book.end()) continue;
-        const TrieNode * node = it == index.end() ? nullptr : &it->second;
+        if (it == index.end() && prior == book.end() && overlay.children.empty()) continue;
+        const TrieNode * node = partial ? &overlay : (it == index.end() ? nullptr : &it->second);
         std::vector<llama_token> path;
         for (int i = 0; i < limit; ++i) {
             std::map<llama_token, int> scores;
@@ -110,11 +165,14 @@ static void configure_test_kv(llama_context_params & params) {
 #endif
 }
 
-static Result generate(llama_model * model, const std::vector<llama_token> & prompt, int count, int block, int max_block, bool serial, bool trie, const PhraseBook & book, bool audit = false, const std::vector<int> & taala = {}, bool checkpoint = false) {
+static Result generate(llama_model * model, const std::vector<llama_token> & prompt, int count, int block, int max_block, bool serial, bool trie, const PhraseBook & book, bool audit = false, const std::vector<int> & taala = {}, bool checkpoint = false, int policy_min = -1, double latent_threshold = -2) {
     auto params = llama_context_default_params();
     params.n_ctx = prompt.size() + count;
     params.n_batch = std::max<int>(prompt.size(), max_block);
     params.n_ubatch = serial ? 1 : params.n_batch;
+    const bool latent_gate = latent_threshold >= -1;
+    params.embeddings = latent_gate;
+    if (latent_gate) params.pooling_type = LLAMA_POOLING_TYPE_NONE;
     params.n_threads = params.n_threads_batch = 4;
     configure_test_kv(params);
     std::unique_ptr<llama_context, decltype(&llama_free)> ctx(llama_init_from_model(model, params), llama_free);
@@ -141,14 +199,37 @@ static Result generate(llama_model * model, const std::vector<llama_token> & pro
     const auto prefill_start = std::chrono::steady_clock::now();
     decode(prompt, 0, false);
     auto next = greedy(-1);
+    const int width = llama_model_n_embd_out(model);
+    std::vector<std::vector<float>> latents(params.n_ctx);
+    auto remember = [&](int pos, int row) {
+        if (!latent_gate) return;
+        const float * h = llama_get_embeddings_ith(ctx.get(), row);
+        if (!h) throw std::runtime_error("backend did not expose output hidden state");
+        latents.at(pos).assign(h, h + width);
+    };
+    remember(prompt.size() - 1, -1);
     Result result;
     result.prefill_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now()-prefill_start).count();
     auto history = prompt;
     Index index;
     size_t indexed = 0;
     const char * min_match = std::getenv("TRIE_MIN_MATCH");
-    const int confidence = min_match ? std::atoi(min_match) : 0;
+    const int confidence = policy_min >= 0 ? policy_min : (min_match ? std::atoi(min_match) : 0);
     int cooldown = 0;
+    const char * breaker_env = std::getenv("TRIE_BREAKER");
+    const int breaker = breaker_env ? std::atoi(breaker_env) : 0;
+    int adaptive_cap = 2;
+    const char * proposer_env = std::getenv("TRIE_PROPOSER");
+    const std::string_view proposer = proposer_env ? proposer_env : "default";
+    if (proposer != "default" && proposer != "suffix" && proposer != "period" &&
+        proposer != "markov" && proposer != "consensus") throw std::runtime_error("unknown proposer");
+    const bool index_partial = std::getenv("TRIE_PARTIAL_INDEX") != nullptr;
+    const bool adaptive = std::getenv("TRIE_ADAPTIVE") != nullptr;
+    const auto state_flags = std::getenv("TRIE_DEVICE_CHECKPOINT")
+        ? LLAMA_STATE_SEQ_FLAGS_ON_DEVICE : LLAMA_STATE_SEQ_FLAGS_NONE;
+    auto elapsed = [](auto start) {
+        return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+    };
     std::vector<uint8_t> saved;
     const auto begin = std::chrono::steady_clock::now();
     while (static_cast<int>(result.tokens.size()) < count) {
@@ -157,24 +238,60 @@ static Result generate(llama_model * model, const std::vector<llama_token> & pro
         history.push_back(next);
         result.tokens.push_back(next);
         int limit = std::min(block - 1, count - static_cast<int>(result.tokens.size()));
+        if (breaker > 0 && result.rollbacks >= breaker) limit = 0;
+        if (adaptive) limit = std::min(limit, adaptive_cap);
         // Anchor phase to the committed output position, not attempts or rejected KV.
         if (!taala.empty()) limit = std::min(limit, taala[(result.tokens.size() - 1) % taala.size()]);
         if (static_cast<int>(result.tokens.size()) == count) break;
         if (cooldown > 0) { --cooldown; limit = 0; }
-        auto suffix = !limit ? std::vector<llama_token>{} : trie
-            ? trie_draft(index, indexed, history, limit, block - 1, book, confidence) : draft(history, limit);
+        std::vector<llama_token> suffix;
+        if (limit) {
+            if (proposer == "period") suffix = periodic_draft(history, limit);
+            else if (proposer == "markov") suffix = markov_draft(history, limit);
+            else if (proposer == "suffix" || !trie) suffix = draft(history, limit);
+            else {
+                suffix = trie_draft(index, indexed, history, limit, block - 1, book, confidence, index_partial);
+                if (proposer == "consensus") {
+                    auto other = markov_draft(history, limit);
+                    const auto agreed = std::mismatch(suffix.begin(), suffix.end(), other.begin(), other.end()).first;
+                    suffix.erase(agreed, suffix.end());
+                }
+            }
+        }
         auto eos = std::find_if(suffix.begin(), suffix.end(), [&](auto token) { return llama_vocab_is_eog(vocab, token); });
         suffix.erase(eos, suffix.end());
+        if (latent_gate && !suffix.empty() && history.size() >= 4) {
+            ++result.latent_checked;
+            // Retrieve an earlier observed future only when its latent context
+            // resembles the current one. The target remains the verifier.
+            const auto & current = latents.at(pos - 1);
+            bool matched = false;
+            for (int old = pos - 1 - static_cast<int>(suffix.size()); old >= 3; --old) {
+                if (latents[old - 1].empty() || history[old] != next ||
+                    !std::equal(history.end()-4, history.end(), history.begin()+old-3) ||
+                    !std::equal(suffix.begin(), suffix.end(), history.begin()+old+1)) continue;
+                double dot = 0, xx = 0, yy = 0;
+                for (int k = 0; k < width; ++k) {
+                    const double x = current[k], y = latents[old - 1][k];
+                    dot += x*y; xx += x*x; yy += y*y;
+                }
+                if (xx > 0 && yy > 0 && dot / std::sqrt(xx*yy) >= latent_threshold) { matched = true; break; }
+            }
+            if (!matched) { suffix.clear(); ++result.latent_skipped; }
+        }
         std::vector<llama_token> work{next};
         work.insert(work.end(), suffix.begin(), suffix.end());
         if (checkpoint && !suffix.empty()) {
-            saved.resize(llama_state_seq_get_size(ctx.get(), 0));
+            const auto start = std::chrono::steady_clock::now();
+            saved.resize(llama_state_seq_get_size_ext(ctx.get(), 0, state_flags));
             if (saved.empty() || llama_state_seq_get_data(ctx.get(), saved.data(), saved.size(), 0) != saved.size()) {
                 throw std::runtime_error("sequence checkpoint failed");
             }
             result.checkpoint_bytes += saved.size();
+            result.save_ms += elapsed(start);
         }
         if (audit) result.blocks.push_back({pos, work});
+        const auto verify_start = std::chrono::steady_clock::now();
         decode(work, pos, true);
         ++result.calls;
         result.proposed += suffix.size();
@@ -185,20 +302,29 @@ static Result generate(llama_model * model, const std::vector<llama_token> & pro
             result.tokens.push_back(suffix[j]);
             ++result.accepted;
         }
+        for (size_t k = 0; k <= j; ++k) remember(pos + k, k);
         next = greedy(j);
+        if (!suffix.empty()) {
+            result.verify_ms += elapsed(verify_start);
+            if (adaptive) adaptive_cap = j == suffix.size() ? std::min(block - 1, adaptive_cap * 2)
+                                                           : std::max(2, adaptive_cap / 2);
+        }
         if (j < suffix.size()) {
+            const auto replay_start = std::chrono::steady_clock::now();
             if (checkpoint) {
-                if (llama_state_seq_set_data(ctx.get(), saved.data(), saved.size(), 0) != saved.size()) {
+                if (llama_state_seq_set_data_ext(ctx.get(), saved.data(), saved.size(), 0, state_flags) != saved.size()) {
                     throw std::runtime_error("sequence checkpoint restore failed");
                 }
                 for (size_t k = 0; k <= j; ++k) {
                     decode({work[k]}, pos + k, true);
+                    remember(pos + k, 0);
                     ++result.replay_calls;
                 }
                 next = greedy(0);
             } else if (!llama_memory_seq_rm(llama_get_memory(ctx.get()), 0, history.size(), -1)) {
                 throw std::runtime_error("KV rollback unsupported by target");
             }
+            result.replay_ms += elapsed(replay_start);
             ++result.rollbacks;
             if (confidence) cooldown = 8;
         }
@@ -240,12 +366,22 @@ static llama_token clean_probe(llama_model * model, const std::vector<llama_toke
 int main(int argc, char ** argv) {
     bool serial = false, trie = false, audit = false, checkpoint = false;
     PhraseBook book;
+    bool embedded = false;
+    double latent_threshold = -2;
+    int policy_min = -1;
     std::vector<int> taala;
-    if (argc < 5) { std::cerr << "Usage: greedy_cpu MODEL PROMPT TOKENS BLOCK [--serial-ubatch] [--trie] [--raaga BOOK] [--taala CAPS] [--checkpoint] [--audit]\n"; return 2; }
+    if (argc < 5) { std::cerr << "Usage: greedy_cpu MODEL PROMPT TOKENS BLOCK [--serial-ubatch] [--trie] [--raaga BOOK] [--taala CAPS] [--checkpoint] [--audit] [--embedded-policy] [--latent-gate COSINE]\n"; return 2; }
     for (int i = 5; i < argc; ++i) {
         std::string_view flag(argv[i]);
         if (flag == "--serial-ubatch") serial = true;
         else if (flag == "--trie") trie = true;
+        else if (flag == "--latent-gate" && i + 1 < argc) {
+            char * end = nullptr;
+            const char * value = argv[++i];
+            latent_threshold = std::strtod(value, &end);
+            if (end == value || *end || !std::isfinite(latent_threshold) || latent_threshold < -1 || latent_threshold > 1) return 2;
+        }
+        else if (flag == "--embedded-policy") embedded = true;
         else if (flag == "--audit") audit = true;
         else if (flag == "--checkpoint") checkpoint = true;
         else if (flag == "--taala" && i + 1 < argc && taala.empty()) {
@@ -289,9 +425,44 @@ int main(int argc, char ** argv) {
     try {
         auto params = llama_model_default_params();
         params.n_gpu_layers = 0;
+        if (const char * offload = std::getenv("LLAMA_TEST_GPU_LAYERS")) {
+            params.n_gpu_layers = integer(offload);
+            if (params.n_gpu_layers < 1) throw std::runtime_error("invalid GPU layer count");
+        }
         std::unique_ptr<llama_model, decltype(&llama_model_free)> model(llama_model_load_from_file(argv[1], params), llama_model_free);
         if (!model) throw std::runtime_error("model load failed");
         const auto * vocab = llama_model_get_vocab(model.get());
+        if (embedded) {
+            if (!book.empty() || !taala.empty()) throw std::runtime_error("embedded and external policies cannot be mixed");
+            std::vector<char> data(16385);
+            const int size = llama_model_meta_val_str(model.get(), "experimental.draft_policy", data.data(), data.size());
+            if (size <= 0 || size > 16384) throw std::runtime_error("missing or oversized embedded policy");
+            std::istringstream input(std::string(data.data(), size));
+            int version, nc, nr;
+            if (!(input >> version >> policy_min >> nc) || version != 1 ||
+                (policy_min != 0 && (policy_min < 2 || policy_min > 4)) || nc < 1 || nc > 32)
+                throw std::runtime_error("invalid policy header");
+            taala.resize(nc);
+            for (int & cap : taala) if (!(input >> cap) || cap < 0 || cap > 31)
+                throw std::runtime_error("invalid embedded cap");
+            if (!(input >> nr) || nr < 0 || nr > 256) throw std::runtime_error("invalid phrase count");
+            for (int i = 0; i < nr; ++i) {
+                int n, m;
+                if (!(input >> n) || n < 2 || n > 4) throw std::runtime_error("invalid phrase key");
+                std::vector<llama_token> key(n);
+                for (auto & t : key) if (!(input >> t) || t < 0 || t >= llama_vocab_n_tokens(vocab))
+                    throw std::runtime_error("invalid phrase token");
+                if (!(input >> m) || m < 1 || m > 31) throw std::runtime_error("invalid phrase length");
+                std::vector<llama_token> path(m);
+                for (auto & t : path) if (!(input >> t) || t < 0 || t >= llama_vocab_n_tokens(vocab))
+                    throw std::runtime_error("invalid phrase token");
+                book[key].push_back(path);
+            }
+            std::string extra;
+            if (input >> extra) throw std::runtime_error("extra policy data");
+            trie = true;
+        }
+
         const std::string_view prompt(argv[2]);
         for (const auto & [key, paths] : book) {
             for (const auto & path : paths) for (auto token : path) {
@@ -308,8 +479,8 @@ int main(int argc, char ** argv) {
         if (repeats < 1 || repeats > 20) return 2;
         for (int i = 0; i < repeats; ++i) {
             Result base, spec;
-            if (i % 2 == 0) { base = generate(model.get(), ids, count, 1, block, serial, trie, book); spec = generate(model.get(), ids, count, block, block, serial, trie, book, audit, taala, checkpoint); }
-            else { spec = generate(model.get(), ids, count, block, block, serial, trie, book, audit, taala, checkpoint); base = generate(model.get(), ids, count, 1, block, serial, trie, book); }
+            if (i % 2 == 0) { base = generate(model.get(), ids, count, 1, block, serial, trie, book); spec = generate(model.get(), ids, count, block, block, serial, trie, book, audit, taala, checkpoint, policy_min, latent_threshold); }
+            else { spec = generate(model.get(), ids, count, block, block, serial, trie, book, audit, taala, checkpoint, policy_min, latent_threshold); base = generate(model.get(), ids, count, 1, block, serial, trie, book); }
             bool parity = base.tokens == spec.tokens && base.eos == spec.eos;
             std::cout << "{\"parity\":" << (parity ? "true" : "false") << ",\"eos\":" << (base.eos ? "true" : "false")
                       << ",\"tokens\":" << base.tokens.size() << ",\"base_ms\":" << base.ms << ",\"spec_ms\":" << spec.ms
@@ -318,7 +489,19 @@ int main(int argc, char ** argv) {
                       << ",\"base_calls\":" << base.calls << ",\"spec_calls\":" << spec.calls
                       << ",\"proposed\":" << spec.proposed << ",\"accepted\":" << spec.accepted
                       << ",\"rollbacks\":" << spec.rollbacks << ",\"replay_calls\":" << spec.replay_calls
-                      << ",\"checkpoint_bytes\":" << spec.checkpoint_bytes << "}\n";
+                      << ",\"checkpoint_bytes\":" << spec.checkpoint_bytes << ",\"save_ms\":" << spec.save_ms
+                      << ",\"verify_ms\":" << spec.verify_ms << ",\"replay_ms\":" << spec.replay_ms << ",\"latent_checked\":" << spec.latent_checked
+                      << ",\"latent_skipped\":" << spec.latent_skipped;
+            if (std::getenv("TRIE_LOG_IDS")) {
+                auto emit = [](const char * field, const auto & ids) {
+                    std::cout << ",\"" << field << "\":[";
+                    for (size_t j = 0; j < ids.size(); ++j) std::cout << (j ? "," : "") << ids[j];
+                    std::cout << ']';
+                };
+                emit("base_ids", base.tokens);
+                emit("spec_ids", spec.tokens);
+            }
+            std::cout << "}\n";
             if (!parity) {
                 auto mismatch = std::mismatch(base.tokens.begin(), base.tokens.end(), spec.tokens.begin(), spec.tokens.end());
                 std::cerr << "First divergence at generated token index " << mismatch.first - base.tokens.begin() << '\n';

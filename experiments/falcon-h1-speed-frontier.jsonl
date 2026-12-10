@@ -1,0 +1,6 @@
+{"case": "code", "pairs": 3, "budget_ms": 0.54893, "prefill_ms": 23.5046, "free_decode_ceiling": 7.04879, "actual_speedup": 0.80445, "decode_call_reduction": 1.39286, "checkpoint_mb": 27.33692}
+{"case": "code_new", "pairs": 3, "budget_ms": 0.53881, "prefill_ms": 24.3046, "free_decode_ceiling": 6.92534, "actual_speedup": 0.66792, "decode_call_reduction": 0.975, "checkpoint_mb": 27.27542}
+{"case": "repeat", "pairs": 3, "budget_ms": 0.54071, "prefill_ms": 21.2488, "free_decode_ceiling": 7.27917, "actual_speedup": 1.46897, "decode_call_reduction": 7.8, "checkpoint_mb": 26.67272}
+{"case": "repeat_new", "pairs": 3, "budget_ms": 0.59024, "prefill_ms": 23.3471, "free_decode_ceiling": 7.3918, "actual_speedup": 1.49506, "decode_call_reduction": 7.8, "checkpoint_mb": 26.67272}
+{"case": "prose", "pairs": 3, "budget_ms": 0.55445, "prefill_ms": 14.9941, "free_decode_ceiling": 11.09344, "actual_speedup": 0.95098, "decode_call_reduction": 1.56, "checkpoint_mb": 21.42428}
+{"case": "prose_new", "pairs": 3, "budget_ms": 0.61694, "prefill_ms": 23.6698, "free_decode_ceiling": 7.5139, "actual_speedup": 1.29972, "decode_call_reduction": 2.78571, "checkpoint_mb": 21.78098}
