@@ -1,0 +1,148 @@
+diff --git a/src/models/falcon-h1.cpp b/src/models/falcon-h1.cpp
+index ffdf708..2472554 100644
+--- a/src/models/falcon-h1.cpp
++++ b/src/models/falcon-h1.cpp
+@@ -1,4 +1,125 @@
+ #include "models.h"
++#include "ggml-cpu.h"
++#include <cstring>
++#include <cmath>
++#include <chrono>
++#include <atomic>
++#include <cstdio>
++#include <cstdlib>
++#include <fstream>
++#include <stdexcept>
++#include <vector>
++
++struct c60_decode_profile {
++    std::atomic<long long> ns{0}, calls{0};
++    ~c60_decode_profile() { if (calls) std::fprintf(stderr, "C60_SINGLE_ROW %lld calls %.3f ms\n", calls.load(), ns.load()/1e6); }
++};
++static c60_decode_profile c60_prof;
++
++// CPU proof of concept: tasks split tokens, not units. No sparse skips.
++static void c60_ffn(ggml_tensor * dst, const ggml_tensor * src, int ith, int nth, void * userdata, int part = 0, int parts = 1) {
++    GGML_ASSERT(src->type == GGML_TYPE_F32 && ggml_is_contiguous(src) && ggml_is_contiguous(dst));
++    const bool measured = ith == 0 && ggml_nrows(src) == 1 && std::getenv("C60_PROFILE");
++    const auto start = measured ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
++    const int h = src->ne[0];
++    const bool q4 = std::getenv("C60_RAW_Q4_0") != nullptr;
++    const auto * weights = static_cast<const uint8_t *>(userdata);
++    const size_t stride = ggml_row_size(q4 ? GGML_TYPE_Q4_0 : GGML_TYPE_F32, h);
++    const auto * q4_cpu = ggml_get_type_traits_cpu(GGML_TYPE_Q4_0);
++    const auto * q8_cpu = ggml_get_type_traits_cpu(q4_cpu->vec_dot_type);
++    // Use aligned storage for the activation quantized once per input row/task.
++    std::vector<float> qx(q4 ? (ggml_row_size(q4_cpu->vec_dot_type, h)+3)/4 : 0);
++    for (int64_t row = ith; row < ggml_nrows(src); row += nth) {
++        const auto * x = static_cast<const float *>(src->data) + row*h;
++        auto * y = static_cast<float *>(dst->data) + (row*parts+part)*h;
++        std::fill(y, y+h, 0.f);
++        if (q4) q8_cpu->from_float(x, qx.data(), h);
++        for (int block = part*24/parts; block < (part+1)*24/parts; ++block) {
++            const auto * w = weights + block*96*stride;
++            for (int j = 0; j < 32; ++j) {
++                const auto * wg = reinterpret_cast<const float *>(w + j*stride);
++                const auto * wu = reinterpret_cast<const float *>(w + (32+j)*stride);
++                const auto * wd = reinterpret_cast<const float *>(w + (64+j)*stride);
++                if (q4) {
++                    float g, u;
++                    q4_cpu->vec_dot(h, &g, 0, w + j*stride, 0, qx.data(), 0, 1);
++                    q4_cpu->vec_dot(h, &u, 0, w + (32+j)*stride, 0, qx.data(), 0, 1);
++                    const float a = g/(1.f+std::exp(-g))*u;
++                    const auto * down = w + (64+j)*stride;
++                    // Fuse Q4_0 nibble decode into the down projection's accumulation.
++                    for (int k = 0; k < h; k += 32, down += 18) {
++                        ggml_fp16_t scale;
++                        std::memcpy(&scale, down, sizeof(scale));
++                        const float gain = a*ggml_fp16_to_fp32(scale);
++                        for (int l = 0; l < 16; ++l) {
++                            const unsigned v = down[2+l];
++                            y[k+l] += gain*(int(v & 15)-8);
++                            y[k+16+l] += gain*(int(v >> 4)-8);
++                        }
++                    }
++                    continue;
++                }
++                // Independent lanes remove the loop-carried dependency in each dot product.
++                float gl[8] = {}, ul[8] = {};
++                int k = 0;
++                for (; k + 7 < h; k += 8) {
++                    for (int lane = 0; lane < 8; ++lane) {
++                        gl[lane] += x[k+lane]*wg[k+lane];
++                        ul[lane] += x[k+lane]*wu[k+lane];
++                    }
++                }
++                float g = 0, u = 0;
++                for (int lane = 0; lane < 8; ++lane) {
++                    g += gl[lane];
++                    u += ul[lane];
++                }
++                for (; k < h; ++k) {
++                    g += x[k]*wg[k];
++                    u += x[k]*wu[k];
++                }
++                const float a = g/(1.f+std::exp(-g))*u;
++                for (int k = 0; k < h; ++k) {
++                    y[k] += a*wd[k];
++                }
++            }
++        }
++    }
++    if (measured) {
++        c60_prof.ns += std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
++        ++c60_prof.calls;
++    }
++}
++
++static void c60_serial(ggml_tensor * dst, const ggml_tensor * src, int ith, int nth, void * w) {
++    c60_ffn(dst, src, ith, nth, w);
++}
++
++static void c60_split(ggml_tensor * dst, int ith, int nth, void * w) {
++    for (int part = ith; part < 2; part += nth) c60_ffn(dst, dst->src[0], 0, 1, w, part, 2);
++}
++
++static void c60_reduce(ggml_tensor * dst, int, int, void *) {
++    const auto * x = static_cast<const float *>(dst->src[0]->data);
++    auto * y = static_cast<float *>(dst->data);
++    for (int k = 0; k < dst->ne[0]; ++k) y[k] = x[k]+x[dst->ne[0]+k];
++}
++
++static uint8_t * c60_layer(const char * path, int i, int layers, int h, int intermediate) {
++    if (intermediate != 768) throw std::runtime_error("C60 expects FFN width 768");
++    const bool q4 = std::getenv("C60_RAW_Q4_0") != nullptr;
++    const size_t span = 3u*768*ggml_row_size(q4 ? GGML_TYPE_Q4_0 : GGML_TYPE_F32, h);
++    static auto weights = [=] {
++        std::vector<uint8_t> data(span*layers);
++        std::ifstream in(path, std::ios::binary);
++        if (!in.read(reinterpret_cast<char *>(data.data()), data.size()) || in.peek() != EOF) {
++            throw std::runtime_error("C60 raw weights size mismatch");
++        }
++        return data;
++    }();
++    if (weights.size() != span*layers) throw std::runtime_error("C60 model dimensions changed");
++    return weights.data() + i*span;
++}
++
+ 
+ void llama_model_falcon_h1::load_arch_hparams(llama_model_loader & ml) {
+     // Common parameters
+@@ -182,7 +303,16 @@ llama_model_falcon_h1::graph::graph(const llm_graph_params & params) :
+         cur = build_norm(ffn_inp, model.layers[il].ffn_norm, NULL, LLM_NORM_RMS, il);
+         cb(cur, "ffn_norm", il);
+ 
+-        cur = build_ffn(cur,
++        if (const char * path = std::getenv("C60_RAW_WEIGHTS")) {
++            GGML_ASSERT(!model.layers[il].ffn_up_b && !model.layers[il].ffn_gate_b && !model.layers[il].ffn_down_b);
++            auto * w = c60_layer(path, il, model.layers.size(), cur->ne[0], model.layers[il].ffn_up->ne[1]);
++            if (ggml_nrows(cur) == 1 && std::getenv("C60_SPLIT_UNITS") && !std::getenv("C60_PROFILE")) {
++                auto * partial = ggml_custom_4d(ctx0, GGML_TYPE_F32, cur->ne[0], 2, 1, 1, &cur, 1, c60_split, 2, w);
++                cur = ggml_custom_4d(ctx0, GGML_TYPE_F32, cur->ne[0], 1, 1, 1, &partial, 1, c60_reduce, 1, nullptr);
++            } else {
++                cur = ggml_map_custom1(ctx0, cur, c60_serial, GGML_N_TASKS_MAX, w);
++            }
++        } else cur = build_ffn(cur,
+                 model.layers[il].ffn_up, model.layers[il].ffn_up_b,
+                 model.layers[il].ffn_gate, model.layers[il].ffn_gate_b,
+                 model.layers[il].ffn_down, model.layers[il].ffn_down_b,

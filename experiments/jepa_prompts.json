@@ -1,0 +1,4 @@
+{
+  "train": ["Once upon a time, a mouse found a door.", "The little dog wanted to play.", "Mia walked down to the river and saw", "One day a child found a box under the bed.", "The forest was quiet until", "A young bird sat on a branch and"],
+  "test": ["The rabbit hid behind a tree because", "A boy looked for his lost kite.", "In the garden, a curious cat discovered"]
+}

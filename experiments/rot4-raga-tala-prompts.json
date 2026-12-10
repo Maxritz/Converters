@@ -1,0 +1,1 @@
+{"train":["def add(x, y):\n    return", "yellow orange purple yellow orange purple yellow orange purple", "The capital of Germany is"],"test":["def is_even(n: int) -> bool:\n    return", "red green blue red green blue red green blue red green blue", "The capital of France is"]}

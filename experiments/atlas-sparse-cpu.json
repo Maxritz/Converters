@@ -1,0 +1,1728 @@
+{
+  "model_sha256": "c0afef270601c4ec8b5b6391360f700ce7c08438f65edc1fdd984fac6b6592f4",
+  "phase_period": 16,
+  "phase_train_cv": {
+    "0": 0.3340149028971456,
+    "2": 0.33831751085829015,
+    "3": 0.3504004482461056,
+    "4": 0.3755425228142921,
+    "5": 0.36423757955095576,
+    "6": 0.3512252062401358,
+    "7": 0.34115961528167893,
+    "8": 0.361559772439121,
+    "9": 0.3732902139084681,
+    "10": 0.37288107020664146,
+    "11": 0.35320585285996375,
+    "12": 0.3677055152071309,
+    "13": 0.3595436886598593,
+    "14": 0.3483415029919206,
+    "15": 0.3696489954936158,
+    "16": 0.37566889057102926
+  },
+  "scores": {
+    "topology": {
+      "exact_set_accuracy": 0.40625,
+      "correct": 429,
+      "events": 1056,
+      "run_scores": [
+        0.4353932584269663,
+        0.4427710843373494,
+        0.324468085106383,
+        0.36666666666666664
+      ]
+    },
+    "generic": {
+      "exact_set_accuracy": 0.646780303030303,
+      "correct": 683,
+      "events": 1056,
+      "run_scores": [
+        0.6825842696629213,
+        0.6686746987951807,
+        0.4574468085106383,
+        0.7333333333333333
+      ]
+    },
+    "flat_phase": {
+      "exact_set_accuracy": 0.39488636363636365,
+      "correct": 417,
+      "events": 1056,
+      "run_scores": [
+        0.4241573033707865,
+        0.41566265060240964,
+        0.32978723404255317,
+        0.36666666666666664
+      ]
+    },
+    "C_RAGA": {
+      "exact_set_accuracy": 0.3409090909090909,
+      "correct": 360,
+      "events": 1056,
+      "run_scores": [
+        0.3792134831460674,
+        0.3192771084337349,
+        0.28191489361702127,
+        0.36666666666666664
+      ]
+    },
+    "H_RAGA": {
+      "exact_set_accuracy": 0.3759469696969697,
+      "correct": 397,
+      "events": 1056,
+      "run_scores": [
+        0.33146067415730335,
+        0.4427710843373494,
+        0.324468085106383,
+        0.39444444444444443
+      ]
+    },
+    "C_TALA": {
+      "exact_set_accuracy": 0.39488636363636365,
+      "correct": 417,
+      "events": 1056,
+      "run_scores": [
+        0.4241573033707865,
+        0.41566265060240964,
+        0.32978723404255317,
+        0.36666666666666664
+      ]
+    },
+    "H_TALA": {
+      "exact_set_accuracy": 0.3958333333333333,
+      "correct": 418,
+      "events": 1056,
+      "run_scores": [
+        0.4241573033707865,
+        0.43373493975903615,
+        0.3191489361702128,
+        0.35
+      ]
+    },
+    "C_FULL": {
+      "exact_set_accuracy": 0.34375,
+      "correct": 363,
+      "events": 1056,
+      "run_scores": [
+        0.3595505617977528,
+        0.3192771084337349,
+        0.324468085106383,
+        0.37777777777777777
+      ]
+    },
+    "H_FULL": {
+      "exact_set_accuracy": 0.4034090909090909,
+      "correct": 426,
+      "events": 1056,
+      "run_scores": [
+        0.4353932584269663,
+        0.4427710843373494,
+        0.30851063829787234,
+        0.36666666666666664
+      ]
+    },
+    "CROSS": {
+      "exact_set_accuracy": 0.3333333333333333,
+      "correct": 352,
+      "events": 1056,
+      "run_scores": [
+        0.32303370786516855,
+        0.3192771084337349,
+        0.31382978723404253,
+        0.4
+      ]
+    },
+    "CROSS2": {
+      "exact_set_accuracy": 0.4015151515151515,
+      "correct": 424,
+      "events": 1056,
+      "run_scores": [
+        0.449438202247191,
+        0.4397590361445783,
+        0.3191489361702128,
+        0.32222222222222224
+      ]
+    },
+    "previous": {
+      "exact_set_accuracy": 0.7329545454545454,
+      "correct": 774,
+      "events": 1056,
+      "run_scores": [
+        0.800561797752809,
+        0.7620481927710844,
+        0.5797872340425532,
+        0.7055555555555556
+      ]
+    }
+  },
+  "controls": {
+    "shuffled_generic": {
+      "exact_set_accuracy": 0.5331439393939394,
+      "correct": 563,
+      "events": 1056,
+      "run_scores": [
+        0.6067415730337079,
+        0.42168674698795183,
+        0.5,
+        0.6277777777777778
+      ]
+    },
+    "phase_shifted": {
+      "topology": {
+        "exact_set_accuracy": 0.40625,
+        "correct": 429,
+        "events": 1056,
+        "run_scores": [
+          0.4353932584269663,
+          0.4427710843373494,
+          0.324468085106383,
+          0.36666666666666664
+        ]
+      },
+      "generic": {
+        "exact_set_accuracy": 0.646780303030303,
+        "correct": 683,
+        "events": 1056,
+        "run_scores": [
+          0.6825842696629213,
+          0.6686746987951807,
+          0.4574468085106383,
+          0.7333333333333333
+        ]
+      },
+      "flat_phase": {
+        "exact_set_accuracy": 0.39204545454545453,
+        "correct": 414,
+        "events": 1056,
+        "run_scores": [
+          0.41853932584269665,
+          0.41566265060240964,
+          0.324468085106383,
+          0.36666666666666664
+        ]
+      },
+      "C_RAGA": {
+        "exact_set_accuracy": 0.3409090909090909,
+        "correct": 360,
+        "events": 1056,
+        "run_scores": [
+          0.3792134831460674,
+          0.3192771084337349,
+          0.28191489361702127,
+          0.36666666666666664
+        ]
+      },
+      "H_RAGA": {
+        "exact_set_accuracy": 0.3759469696969697,
+        "correct": 397,
+        "events": 1056,
+        "run_scores": [
+          0.33146067415730335,
+          0.4427710843373494,
+          0.324468085106383,
+          0.39444444444444443
+        ]
+      },
+      "C_TALA": {
+        "exact_set_accuracy": 0.39204545454545453,
+        "correct": 414,
+        "events": 1056,
+        "run_scores": [
+          0.41853932584269665,
+          0.41566265060240964,
+          0.324468085106383,
+          0.36666666666666664
+        ]
+      },
+      "H_TALA": {
+        "exact_set_accuracy": 0.3958333333333333,
+        "correct": 418,
+        "events": 1056,
+        "run_scores": [
+          0.4241573033707865,
+          0.43373493975903615,
+          0.3191489361702128,
+          0.35
+        ]
+      },
+      "C_FULL": {
+        "exact_set_accuracy": 0.32007575757575757,
+        "correct": 338,
+        "events": 1056,
+        "run_scores": [
+          0.33707865168539325,
+          0.2921686746987952,
+          0.2978723404255319,
+          0.3611111111111111
+        ]
+      },
+      "H_FULL": {
+        "exact_set_accuracy": 0.38920454545454547,
+        "correct": 411,
+        "events": 1056,
+        "run_scores": [
+          0.4241573033707865,
+          0.4397590361445783,
+          0.31382978723404253,
+          0.3055555555555556
+        ]
+      },
+      "CROSS": {
+        "exact_set_accuracy": 0.3087121212121212,
+        "correct": 326,
+        "events": 1056,
+        "run_scores": [
+          0.3061797752808989,
+          0.29518072289156627,
+          0.2925531914893617,
+          0.35555555555555557
+        ]
+      },
+      "CROSS2": {
+        "exact_set_accuracy": 0.39109848484848486,
+        "correct": 413,
+        "events": 1056,
+        "run_scores": [
+          0.42696629213483145,
+          0.42771084337349397,
+          0.324468085106383,
+          0.32222222222222224
+        ]
+      }
+    }
+  },
+  "modeled_replay": {
+    "2": {
+      "none": [
+        {
+          "requests": 712,
+          "ready_hits": 0,
+          "bytes_scheduled": 559939584,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 46661.63200000046,
+          "modeled_elapsed_us": 82161.63200000105
+        },
+        {
+          "requests": 664,
+          "ready_hits": 0,
+          "bytes_scheduled": 522190848,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 43515.90400000023,
+          "modeled_elapsed_us": 76615.90400000074
+        },
+        {
+          "requests": 376,
+          "ready_hits": 0,
+          "bytes_scheduled": 295698432,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 24641.535999999956,
+          "modeled_elapsed_us": 43341.53600000005
+        },
+        {
+          "requests": 360,
+          "ready_hits": 0,
+          "bytes_scheduled": 283115520,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 23592.95999999999,
+          "modeled_elapsed_us": 41492.96000000006
+        }
+      ],
+      "previous": [
+        {
+          "requests": 712,
+          "ready_hits": 333,
+          "bytes_scheduled": 622067712,
+          "unused_prefetch_bytes_scheduled": 62128128,
+          "transfer_stall_us": 16638.975999999308,
+          "modeled_elapsed_us": 52138.97599999966
+        },
+        {
+          "requests": 664,
+          "ready_hits": 309,
+          "bytes_scheduled": 590610432,
+          "unused_prefetch_bytes_scheduled": 68419584,
+          "transfer_stall_us": 16417.53599999944,
+          "modeled_elapsed_us": 49517.535999999745
+        },
+        {
+          "requests": 376,
+          "ready_hits": 168,
+          "bytes_scheduled": 364118016,
+          "unused_prefetch_bytes_scheduled": 68419584,
+          "transfer_stall_us": 11943.168000000369,
+          "modeled_elapsed_us": 30643.16800000029
+        },
+        {
+          "requests": 360,
+          "ready_hits": 160,
+          "bytes_scheduled": 327942144,
+          "unused_prefetch_bytes_scheduled": 44826624,
+          "transfer_stall_us": 9728.512000000297,
+          "modeled_elapsed_us": 27628.512000000224
+        }
+      ],
+      "oracle": [
+        {
+          "requests": 712,
+          "ready_hits": 355,
+          "bytes_scheduled": 559939584,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 11161.631999999596,
+          "modeled_elapsed_us": 46661.63199999983
+        },
+        {
+          "requests": 664,
+          "ready_hits": 331,
+          "bytes_scheduled": 522190848,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 10415.90399999976,
+          "modeled_elapsed_us": 43515.90399999992
+        },
+        {
+          "requests": 376,
+          "ready_hits": 187,
+          "bytes_scheduled": 295698432,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 5941.536000000227,
+          "modeled_elapsed_us": 24641.536000000156
+        },
+        {
+          "requests": 360,
+          "ready_hits": 179,
+          "bytes_scheduled": 283115520,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 5692.960000000199,
+          "modeled_elapsed_us": 23592.96000000013
+        }
+      ],
+      "topology": [
+        {
+          "requests": 712,
+          "ready_hits": 309,
+          "bytes_scheduled": 728236032,
+          "unused_prefetch_bytes_scheduled": 168296448,
+          "transfer_stall_us": 25186.335999998963,
+          "modeled_elapsed_us": 60686.3359999994
+        },
+        {
+          "requests": 664,
+          "ready_hits": 233,
+          "bytes_scheduled": 738459648,
+          "unused_prefetch_bytes_scheduled": 216268800,
+          "transfer_stall_us": 28438.30399999904,
+          "modeled_elapsed_us": 61538.30399999937
+        },
+        {
+          "requests": 376,
+          "ready_hits": 147,
+          "bytes_scheduled": 413663232,
+          "unused_prefetch_bytes_scheduled": 117964800,
+          "transfer_stall_us": 15771.936000000222,
+          "modeled_elapsed_us": 34471.936000000205
+        },
+        {
+          "requests": 360,
+          "ready_hits": 141,
+          "bytes_scheduled": 391643136,
+          "unused_prefetch_bytes_scheduled": 108527616,
+          "transfer_stall_us": 14736.928000000313,
+          "modeled_elapsed_us": 32636.928000000258
+        }
+      ],
+      "generic": [
+        {
+          "requests": 712,
+          "ready_hits": 312,
+          "bytes_scheduled": 659816448,
+          "unused_prefetch_bytes_scheduled": 99876864,
+          "transfer_stall_us": 19484.70399999919,
+          "modeled_elapsed_us": 54984.70399999957
+        },
+        {
+          "requests": 664,
+          "ready_hits": 274,
+          "bytes_scheduled": 650379264,
+          "unused_prefetch_bytes_scheduled": 128188416,
+          "transfer_stall_us": 21098.27199999928,
+          "modeled_elapsed_us": 54198.2719999996
+        },
+        {
+          "requests": 376,
+          "ready_hits": 156,
+          "bytes_scheduled": 391643136,
+          "unused_prefetch_bytes_scheduled": 95944704,
+          "transfer_stall_us": 13936.928000000313,
+          "modeled_elapsed_us": 32636.928000000258
+        },
+        {
+          "requests": 360,
+          "ready_hits": 160,
+          "bytes_scheduled": 331874304,
+          "unused_prefetch_bytes_scheduled": 48758784,
+          "transfer_stall_us": 9756.192000000292,
+          "modeled_elapsed_us": 27656.19200000022
+        }
+      ],
+      "flat_phase": [
+        {
+          "requests": 712,
+          "ready_hits": 304,
+          "bytes_scheduled": 735313920,
+          "unused_prefetch_bytes_scheduled": 175374336,
+          "transfer_stall_us": 25776.15999999894,
+          "modeled_elapsed_us": 61276.15999999938
+        },
+        {
+          "requests": 664,
+          "ready_hits": 230,
+          "bytes_scheduled": 746323968,
+          "unused_prefetch_bytes_scheduled": 224133120,
+          "transfer_stall_us": 29093.66399999901,
+          "modeled_elapsed_us": 62193.66399999935
+        },
+        {
+          "requests": 376,
+          "ready_hits": 148,
+          "bytes_scheduled": 412876800,
+          "unused_prefetch_bytes_scheduled": 117178368,
+          "transfer_stall_us": 15706.40000000023,
+          "modeled_elapsed_us": 34406.400000000205
+        },
+        {
+          "requests": 360,
+          "ready_hits": 141,
+          "bytes_scheduled": 391643136,
+          "unused_prefetch_bytes_scheduled": 108527616,
+          "transfer_stall_us": 14736.928000000313,
+          "modeled_elapsed_us": 32636.928000000258
+        }
+      ],
+      "C_RAGA": [
+        {
+          "requests": 712,
+          "ready_hits": 269,
+          "bytes_scheduled": 776208384,
+          "unused_prefetch_bytes_scheduled": 216268800,
+          "transfer_stall_us": 29184.031999999042,
+          "modeled_elapsed_us": 64684.031999999504
+        },
+        {
+          "requests": 664,
+          "ready_hits": 237,
+          "bytes_scheduled": 769130496,
+          "unused_prefetch_bytes_scheduled": 246939648,
+          "transfer_stall_us": 30994.207999999122,
+          "modeled_elapsed_us": 64094.20799999946
+        },
+        {
+          "requests": 376,
+          "ready_hits": 132,
+          "bytes_scheduled": 429391872,
+          "unused_prefetch_bytes_scheduled": 133693440,
+          "transfer_stall_us": 17082.656000000166,
+          "modeled_elapsed_us": 35782.65600000016
+        },
+        {
+          "requests": 360,
+          "ready_hits": 164,
+          "bytes_scheduled": 383778816,
+          "unused_prefetch_bytes_scheduled": 100663296,
+          "transfer_stall_us": 14081.568000000345,
+          "modeled_elapsed_us": 31981.56800000028
+        }
+      ],
+      "H_RAGA": [
+        {
+          "requests": 712,
+          "ready_hits": 265,
+          "bytes_scheduled": 768344064,
+          "unused_prefetch_bytes_scheduled": 208404480,
+          "transfer_stall_us": 28528.671999999013,
+          "modeled_elapsed_us": 64028.67199999945
+        },
+        {
+          "requests": 664,
+          "ready_hits": 239,
+          "bytes_scheduled": 736100352,
+          "unused_prefetch_bytes_scheduled": 213909504,
+          "transfer_stall_us": 28241.695999999047,
+          "modeled_elapsed_us": 61341.69599999938
+        },
+        {
+          "requests": 376,
+          "ready_hits": 151,
+          "bytes_scheduled": 414449664,
+          "unused_prefetch_bytes_scheduled": 118751232,
+          "transfer_stall_us": 15837.47200000022,
+          "modeled_elapsed_us": 34537.4720000002
+        },
+        {
+          "requests": 360,
+          "ready_hits": 154,
+          "bytes_scheduled": 383778816,
+          "unused_prefetch_bytes_scheduled": 100663296,
+          "transfer_stall_us": 14081.56800000034,
+          "modeled_elapsed_us": 31981.56800000028
+        }
+      ],
+      "C_TALA": [
+        {
+          "requests": 712,
+          "ready_hits": 304,
+          "bytes_scheduled": 735313920,
+          "unused_prefetch_bytes_scheduled": 175374336,
+          "transfer_stall_us": 25776.15999999894,
+          "modeled_elapsed_us": 61276.15999999938
+        },
+        {
+          "requests": 664,
+          "ready_hits": 230,
+          "bytes_scheduled": 746323968,
+          "unused_prefetch_bytes_scheduled": 224133120,
+          "transfer_stall_us": 29093.66399999901,
+          "modeled_elapsed_us": 62193.66399999935
+        },
+        {
+          "requests": 376,
+          "ready_hits": 148,
+          "bytes_scheduled": 412876800,
+          "unused_prefetch_bytes_scheduled": 117178368,
+          "transfer_stall_us": 15706.40000000023,
+          "modeled_elapsed_us": 34406.400000000205
+        },
+        {
+          "requests": 360,
+          "ready_hits": 141,
+          "bytes_scheduled": 391643136,
+          "unused_prefetch_bytes_scheduled": 108527616,
+          "transfer_stall_us": 14736.928000000313,
+          "modeled_elapsed_us": 32636.928000000258
+        }
+      ],
+      "H_TALA": [
+        {
+          "requests": 712,
+          "ready_hits": 309,
+          "bytes_scheduled": 731381760,
+          "unused_prefetch_bytes_scheduled": 171442176,
+          "transfer_stall_us": 25448.479999998955,
+          "modeled_elapsed_us": 60948.47999999939
+        },
+        {
+          "requests": 664,
+          "ready_hits": 231,
+          "bytes_scheduled": 740818944,
+          "unused_prefetch_bytes_scheduled": 218628096,
+          "transfer_stall_us": 28634.91199999903,
+          "modeled_elapsed_us": 61734.91199999936
+        },
+        {
+          "requests": 376,
+          "ready_hits": 147,
+          "bytes_scheduled": 414449664,
+          "unused_prefetch_bytes_scheduled": 118751232,
+          "transfer_stall_us": 15837.47200000022,
+          "modeled_elapsed_us": 34537.4720000002
+        },
+        {
+          "requests": 360,
+          "ready_hits": 141,
+          "bytes_scheduled": 394002432,
+          "unused_prefetch_bytes_scheduled": 110886912,
+          "transfer_stall_us": 14933.536000000302,
+          "modeled_elapsed_us": 32833.536000000255
+        }
+      ],
+      "C_FULL": [
+        {
+          "requests": 712,
+          "ready_hits": 255,
+          "bytes_scheduled": 790364160,
+          "unused_prefetch_bytes_scheduled": 230424576,
+          "transfer_stall_us": 30363.679999999145,
+          "modeled_elapsed_us": 65863.67999999959
+        },
+        {
+          "requests": 664,
+          "ready_hits": 236,
+          "bytes_scheduled": 769916928,
+          "unused_prefetch_bytes_scheduled": 247726080,
+          "transfer_stall_us": 31059.743999999126,
+          "modeled_elapsed_us": 64159.74399999946
+        },
+        {
+          "requests": 376,
+          "ready_hits": 132,
+          "bytes_scheduled": 423100416,
+          "unused_prefetch_bytes_scheduled": 127401984,
+          "transfer_stall_us": 16558.36800000019,
+          "modeled_elapsed_us": 35258.36800000018
+        },
+        {
+          "requests": 360,
+          "ready_hits": 154,
+          "bytes_scheduled": 386138112,
+          "unused_prefetch_bytes_scheduled": 103022592,
+          "transfer_stall_us": 14278.17600000033,
+          "modeled_elapsed_us": 32178.176000000272
+        }
+      ],
+      "H_FULL": [
+        {
+          "requests": 712,
+          "ready_hits": 290,
+          "bytes_scheduled": 740818944,
+          "unused_prefetch_bytes_scheduled": 180879360,
+          "transfer_stall_us": 26234.91199999892,
+          "modeled_elapsed_us": 61734.91199999936
+        },
+        {
+          "requests": 664,
+          "ready_hits": 234,
+          "bytes_scheduled": 737673216,
+          "unused_prefetch_bytes_scheduled": 215482368,
+          "transfer_stall_us": 28372.767999999043,
+          "modeled_elapsed_us": 61472.76799999937
+        },
+        {
+          "requests": 376,
+          "ready_hits": 142,
+          "bytes_scheduled": 419954688,
+          "unused_prefetch_bytes_scheduled": 124256256,
+          "transfer_stall_us": 16296.224000000202,
+          "modeled_elapsed_us": 34996.224000000184
+        },
+        {
+          "requests": 360,
+          "ready_hits": 153,
+          "bytes_scheduled": 387710976,
+          "unused_prefetch_bytes_scheduled": 104595456,
+          "transfer_stall_us": 14409.248000000327,
+          "modeled_elapsed_us": 32309.24800000027
+        }
+      ],
+      "CROSS": [
+        {
+          "requests": 712,
+          "ready_hits": 256,
+          "bytes_scheduled": 800587776,
+          "unused_prefetch_bytes_scheduled": 240648192,
+          "transfer_stall_us": 31215.6479999992,
+          "modeled_elapsed_us": 66715.64799999965
+        },
+        {
+          "requests": 664,
+          "ready_hits": 235,
+          "bytes_scheduled": 769916928,
+          "unused_prefetch_bytes_scheduled": 247726080,
+          "transfer_stall_us": 31059.743999999126,
+          "modeled_elapsed_us": 64159.74399999946
+        },
+        {
+          "requests": 376,
+          "ready_hits": 130,
+          "bytes_scheduled": 424673280,
+          "unused_prefetch_bytes_scheduled": 128974848,
+          "transfer_stall_us": 16689.440000000188,
+          "modeled_elapsed_us": 35389.44000000018
+        },
+        {
+          "requests": 360,
+          "ready_hits": 159,
+          "bytes_scheduled": 379060224,
+          "unused_prefetch_bytes_scheduled": 95944704,
+          "transfer_stall_us": 13688.352000000361,
+          "modeled_elapsed_us": 31588.35200000029
+        }
+      ],
+      "CROSS2": [
+        {
+          "requests": 712,
+          "ready_hits": 296,
+          "bytes_scheduled": 736100352,
+          "unused_prefetch_bytes_scheduled": 176160768,
+          "transfer_stall_us": 25841.695999998934,
+          "modeled_elapsed_us": 61341.69599999938
+        },
+        {
+          "requests": 664,
+          "ready_hits": 235,
+          "bytes_scheduled": 738459648,
+          "unused_prefetch_bytes_scheduled": 216268800,
+          "transfer_stall_us": 28438.303999999036,
+          "modeled_elapsed_us": 61538.30399999937
+        },
+        {
+          "requests": 376,
+          "ready_hits": 149,
+          "bytes_scheduled": 412876800,
+          "unused_prefetch_bytes_scheduled": 117178368,
+          "transfer_stall_us": 15706.40000000023,
+          "modeled_elapsed_us": 34406.400000000205
+        },
+        {
+          "requests": 360,
+          "ready_hits": 150,
+          "bytes_scheduled": 395575296,
+          "unused_prefetch_bytes_scheduled": 112459776,
+          "transfer_stall_us": 15064.608000000295,
+          "modeled_elapsed_us": 32964.60800000025
+        }
+      ]
+    },
+    "4": {
+      "none": [
+        {
+          "requests": 712,
+          "ready_hits": 0,
+          "bytes_scheduled": 559939584,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 46661.63200000046,
+          "modeled_elapsed_us": 82161.63200000105
+        },
+        {
+          "requests": 664,
+          "ready_hits": 0,
+          "bytes_scheduled": 522190848,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 43515.90400000023,
+          "modeled_elapsed_us": 76615.90400000074
+        },
+        {
+          "requests": 376,
+          "ready_hits": 0,
+          "bytes_scheduled": 295698432,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 24641.535999999956,
+          "modeled_elapsed_us": 43341.53600000005
+        },
+        {
+          "requests": 360,
+          "ready_hits": 0,
+          "bytes_scheduled": 283115520,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 23592.95999999999,
+          "modeled_elapsed_us": 41492.96000000006
+        }
+      ],
+      "previous": [
+        {
+          "requests": 712,
+          "ready_hits": 341,
+          "bytes_scheduled": 615776256,
+          "unused_prefetch_bytes_scheduled": 55836672,
+          "transfer_stall_us": 16114.687999999336,
+          "modeled_elapsed_us": 51614.68799999968
+        },
+        {
+          "requests": 664,
+          "ready_hits": 316,
+          "bytes_scheduled": 585105408,
+          "unused_prefetch_bytes_scheduled": 62914560,
+          "transfer_stall_us": 15958.78399999946,
+          "modeled_elapsed_us": 49058.78399999976
+        },
+        {
+          "requests": 376,
+          "ready_hits": 173,
+          "bytes_scheduled": 360185856,
+          "unused_prefetch_bytes_scheduled": 64487424,
+          "transfer_stall_us": 11615.488000000361,
+          "modeled_elapsed_us": 30315.48800000028
+        },
+        {
+          "requests": 360,
+          "ready_hits": 166,
+          "bytes_scheduled": 323223552,
+          "unused_prefetch_bytes_scheduled": 40108032,
+          "transfer_stall_us": 9335.296000000288,
+          "modeled_elapsed_us": 27235.296000000213
+        }
+      ],
+      "oracle": [
+        {
+          "requests": 712,
+          "ready_hits": 355,
+          "bytes_scheduled": 559939584,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 11161.631999999596,
+          "modeled_elapsed_us": 46661.63199999983
+        },
+        {
+          "requests": 664,
+          "ready_hits": 331,
+          "bytes_scheduled": 522190848,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 10415.90399999976,
+          "modeled_elapsed_us": 43515.90399999992
+        },
+        {
+          "requests": 376,
+          "ready_hits": 187,
+          "bytes_scheduled": 295698432,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 5941.536000000227,
+          "modeled_elapsed_us": 24641.536000000156
+        },
+        {
+          "requests": 360,
+          "ready_hits": 179,
+          "bytes_scheduled": 283115520,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 5692.960000000199,
+          "modeled_elapsed_us": 23592.96000000013
+        }
+      ],
+      "topology": [
+        {
+          "requests": 712,
+          "ready_hits": 320,
+          "bytes_scheduled": 719585280,
+          "unused_prefetch_bytes_scheduled": 159645696,
+          "transfer_stall_us": 24465.439999999,
+          "modeled_elapsed_us": 59965.43999999942
+        },
+        {
+          "requests": 664,
+          "ready_hits": 310,
+          "bytes_scheduled": 677904384,
+          "unused_prefetch_bytes_scheduled": 155713536,
+          "transfer_stall_us": 23392.03199999921,
+          "modeled_elapsed_us": 56492.031999999526
+        },
+        {
+          "requests": 376,
+          "ready_hits": 153,
+          "bytes_scheduled": 408944640,
+          "unused_prefetch_bytes_scheduled": 113246208,
+          "transfer_stall_us": 15378.720000000245,
+          "modeled_elapsed_us": 34078.72000000021
+        },
+        {
+          "requests": 360,
+          "ready_hits": 154,
+          "bytes_scheduled": 381419520,
+          "unused_prefetch_bytes_scheduled": 98304000,
+          "transfer_stall_us": 13884.960000000352,
+          "modeled_elapsed_us": 31784.960000000287
+        }
+      ],
+      "generic": [
+        {
+          "requests": 712,
+          "ready_hits": 323,
+          "bytes_scheduled": 651165696,
+          "unused_prefetch_bytes_scheduled": 91226112,
+          "transfer_stall_us": 18763.80799999923,
+          "modeled_elapsed_us": 54263.8079999996
+        },
+        {
+          "requests": 664,
+          "ready_hits": 317,
+          "bytes_scheduled": 616562688,
+          "unused_prefetch_bytes_scheduled": 94371840,
+          "transfer_stall_us": 18280.22399999938,
+          "modeled_elapsed_us": 51380.22399999968
+        },
+        {
+          "requests": 376,
+          "ready_hits": 162,
+          "bytes_scheduled": 386924544,
+          "unused_prefetch_bytes_scheduled": 91226112,
+          "transfer_stall_us": 13543.712000000332,
+          "modeled_elapsed_us": 32243.712000000272
+        },
+        {
+          "requests": 360,
+          "ready_hits": 168,
+          "bytes_scheduled": 325582848,
+          "unused_prefetch_bytes_scheduled": 42467328,
+          "transfer_stall_us": 9231.90400000028,
+          "modeled_elapsed_us": 27131.90400000021
+        }
+      ],
+      "flat_phase": [
+        {
+          "requests": 712,
+          "ready_hits": 320,
+          "bytes_scheduled": 722731008,
+          "unused_prefetch_bytes_scheduled": 162791424,
+          "transfer_stall_us": 24727.583999998988,
+          "modeled_elapsed_us": 60227.58399999941
+        },
+        {
+          "requests": 664,
+          "ready_hits": 307,
+          "bytes_scheduled": 685768704,
+          "unused_prefetch_bytes_scheduled": 163577856,
+          "transfer_stall_us": 24047.39199999918,
+          "modeled_elapsed_us": 57147.391999999505
+        },
+        {
+          "requests": 376,
+          "ready_hits": 155,
+          "bytes_scheduled": 407371776,
+          "unused_prefetch_bytes_scheduled": 111673344,
+          "transfer_stall_us": 15247.64800000025,
+          "modeled_elapsed_us": 33947.64800000022
+        },
+        {
+          "requests": 360,
+          "ready_hits": 155,
+          "bytes_scheduled": 380633088,
+          "unused_prefetch_bytes_scheduled": 97517568,
+          "transfer_stall_us": 13819.424000000357,
+          "modeled_elapsed_us": 31719.424000000286
+        }
+      ],
+      "C_RAGA": [
+        {
+          "requests": 712,
+          "ready_hits": 303,
+          "bytes_scheduled": 749469696,
+          "unused_prefetch_bytes_scheduled": 189530112,
+          "transfer_stall_us": 26955.807999998902,
+          "modeled_elapsed_us": 62455.80799999934
+        },
+        {
+          "requests": 664,
+          "ready_hits": 314,
+          "bytes_scheduled": 708575232,
+          "unused_prefetch_bytes_scheduled": 186384384,
+          "transfer_stall_us": 25947.935999999125,
+          "modeled_elapsed_us": 59047.93599999945
+        },
+        {
+          "requests": 376,
+          "ready_hits": 148,
+          "bytes_scheduled": 416808960,
+          "unused_prefetch_bytes_scheduled": 121110528,
+          "transfer_stall_us": 16034.080000000215,
+          "modeled_elapsed_us": 34734.0800000002
+        },
+        {
+          "requests": 360,
+          "ready_hits": 172,
+          "bytes_scheduled": 377487360,
+          "unused_prefetch_bytes_scheduled": 94371840,
+          "transfer_stall_us": 13557.280000000372,
+          "modeled_elapsed_us": 31457.280000000297
+        }
+      ],
+      "H_RAGA": [
+        {
+          "requests": 712,
+          "ready_hits": 277,
+          "bytes_scheduled": 758906880,
+          "unused_prefetch_bytes_scheduled": 198967296,
+          "transfer_stall_us": 27742.239999998958,
+          "modeled_elapsed_us": 63242.239999999394
+        },
+        {
+          "requests": 664,
+          "ready_hits": 313,
+          "bytes_scheduled": 677904384,
+          "unused_prefetch_bytes_scheduled": 155713536,
+          "transfer_stall_us": 23392.031999999206,
+          "modeled_elapsed_us": 56492.031999999526
+        },
+        {
+          "requests": 376,
+          "ready_hits": 157,
+          "bytes_scheduled": 409731072,
+          "unused_prefetch_bytes_scheduled": 114032640,
+          "transfer_stall_us": 15444.25600000024,
+          "modeled_elapsed_us": 34144.25600000021
+        },
+        {
+          "requests": 360,
+          "ready_hits": 162,
+          "bytes_scheduled": 377487360,
+          "unused_prefetch_bytes_scheduled": 94371840,
+          "transfer_stall_us": 13557.280000000372,
+          "modeled_elapsed_us": 31457.280000000297
+        }
+      ],
+      "C_TALA": [
+        {
+          "requests": 712,
+          "ready_hits": 320,
+          "bytes_scheduled": 722731008,
+          "unused_prefetch_bytes_scheduled": 162791424,
+          "transfer_stall_us": 24727.583999998988,
+          "modeled_elapsed_us": 60227.58399999941
+        },
+        {
+          "requests": 664,
+          "ready_hits": 307,
+          "bytes_scheduled": 685768704,
+          "unused_prefetch_bytes_scheduled": 163577856,
+          "transfer_stall_us": 24047.39199999918,
+          "modeled_elapsed_us": 57147.391999999505
+        },
+        {
+          "requests": 376,
+          "ready_hits": 155,
+          "bytes_scheduled": 407371776,
+          "unused_prefetch_bytes_scheduled": 111673344,
+          "transfer_stall_us": 15247.64800000025,
+          "modeled_elapsed_us": 33947.64800000022
+        },
+        {
+          "requests": 360,
+          "ready_hits": 155,
+          "bytes_scheduled": 380633088,
+          "unused_prefetch_bytes_scheduled": 97517568,
+          "transfer_stall_us": 13819.424000000357,
+          "modeled_elapsed_us": 31719.424000000286
+        }
+      ],
+      "H_TALA": [
+        {
+          "requests": 712,
+          "ready_hits": 320,
+          "bytes_scheduled": 722731008,
+          "unused_prefetch_bytes_scheduled": 162791424,
+          "transfer_stall_us": 24727.58399999899,
+          "modeled_elapsed_us": 60227.58399999941
+        },
+        {
+          "requests": 664,
+          "ready_hits": 308,
+          "bytes_scheduled": 680263680,
+          "unused_prefetch_bytes_scheduled": 158072832,
+          "transfer_stall_us": 23588.6399999992,
+          "modeled_elapsed_us": 56688.63999999952
+        },
+        {
+          "requests": 376,
+          "ready_hits": 153,
+          "bytes_scheduled": 409731072,
+          "unused_prefetch_bytes_scheduled": 114032640,
+          "transfer_stall_us": 15444.256000000241,
+          "modeled_elapsed_us": 34144.25600000021
+        },
+        {
+          "requests": 360,
+          "ready_hits": 154,
+          "bytes_scheduled": 383778816,
+          "unused_prefetch_bytes_scheduled": 100663296,
+          "transfer_stall_us": 14081.568000000341,
+          "modeled_elapsed_us": 31981.56800000028
+        }
+      ],
+      "C_FULL": [
+        {
+          "requests": 712,
+          "ready_hits": 300,
+          "bytes_scheduled": 754974720,
+          "unused_prefetch_bytes_scheduled": 195035136,
+          "transfer_stall_us": 27414.559999998946,
+          "modeled_elapsed_us": 62914.55999999937
+        },
+        {
+          "requests": 664,
+          "ready_hits": 310,
+          "bytes_scheduled": 711720960,
+          "unused_prefetch_bytes_scheduled": 189530112,
+          "transfer_stall_us": 26210.07999999911,
+          "modeled_elapsed_us": 59310.07999999944
+        },
+        {
+          "requests": 376,
+          "ready_hits": 149,
+          "bytes_scheduled": 409731072,
+          "unused_prefetch_bytes_scheduled": 114032640,
+          "transfer_stall_us": 15444.256000000241,
+          "modeled_elapsed_us": 34144.25600000021
+        },
+        {
+          "requests": 360,
+          "ready_hits": 168,
+          "bytes_scheduled": 375128064,
+          "unused_prefetch_bytes_scheduled": 92012544,
+          "transfer_stall_us": 13360.672000000377,
+          "modeled_elapsed_us": 31260.6720000003
+        }
+      ],
+      "H_FULL": [
+        {
+          "requests": 712,
+          "ready_hits": 303,
+          "bytes_scheduled": 730595328,
+          "unused_prefetch_bytes_scheduled": 170655744,
+          "transfer_stall_us": 25382.943999998963,
+          "modeled_elapsed_us": 60882.94399999939
+        },
+        {
+          "requests": 664,
+          "ready_hits": 308,
+          "bytes_scheduled": 679477248,
+          "unused_prefetch_bytes_scheduled": 157286400,
+          "transfer_stall_us": 23523.1039999992,
+          "modeled_elapsed_us": 56623.10399999952
+        },
+        {
+          "requests": 376,
+          "ready_hits": 151,
+          "bytes_scheduled": 412876800,
+          "unused_prefetch_bytes_scheduled": 117178368,
+          "transfer_stall_us": 15706.40000000023,
+          "modeled_elapsed_us": 34406.400000000205
+        },
+        {
+          "requests": 360,
+          "ready_hits": 164,
+          "bytes_scheduled": 379060224,
+          "unused_prefetch_bytes_scheduled": 95944704,
+          "transfer_stall_us": 13688.352000000363,
+          "modeled_elapsed_us": 31588.35200000029
+        }
+      ],
+      "CROSS": [
+        {
+          "requests": 712,
+          "ready_hits": 297,
+          "bytes_scheduled": 768344064,
+          "unused_prefetch_bytes_scheduled": 208404480,
+          "transfer_stall_us": 28528.67199999902,
+          "modeled_elapsed_us": 64028.67199999945
+        },
+        {
+          "requests": 664,
+          "ready_hits": 305,
+          "bytes_scheduled": 714866688,
+          "unused_prefetch_bytes_scheduled": 192675840,
+          "transfer_stall_us": 26472.2239999991,
+          "modeled_elapsed_us": 59572.223999999434
+        },
+        {
+          "requests": 376,
+          "ready_hits": 146,
+          "bytes_scheduled": 412090368,
+          "unused_prefetch_bytes_scheduled": 116391936,
+          "transfer_stall_us": 15640.864000000232,
+          "modeled_elapsed_us": 34340.864000000205
+        },
+        {
+          "requests": 360,
+          "ready_hits": 169,
+          "bytes_scheduled": 371195904,
+          "unused_prefetch_bytes_scheduled": 88080384,
+          "transfer_stall_us": 13032.992000000366,
+          "modeled_elapsed_us": 30932.992000000293
+        }
+      ],
+      "CROSS2": [
+        {
+          "requests": 712,
+          "ready_hits": 310,
+          "bytes_scheduled": 725090304,
+          "unused_prefetch_bytes_scheduled": 165150720,
+          "transfer_stall_us": 24924.191999998977,
+          "modeled_elapsed_us": 60424.191999999406
+        },
+        {
+          "requests": 664,
+          "ready_hits": 311,
+          "bytes_scheduled": 678690816,
+          "unused_prefetch_bytes_scheduled": 156499968,
+          "transfer_stall_us": 23457.567999999203,
+          "modeled_elapsed_us": 56557.56799999953
+        },
+        {
+          "requests": 376,
+          "ready_hits": 154,
+          "bytes_scheduled": 408944640,
+          "unused_prefetch_bytes_scheduled": 113246208,
+          "transfer_stall_us": 15378.720000000245,
+          "modeled_elapsed_us": 34078.72000000021
+        },
+        {
+          "requests": 360,
+          "ready_hits": 161,
+          "bytes_scheduled": 386924544,
+          "unused_prefetch_bytes_scheduled": 103809024,
+          "transfer_stall_us": 14343.712000000327,
+          "modeled_elapsed_us": 32243.712000000272
+        }
+      ]
+    },
+    "8": {
+      "none": [
+        {
+          "requests": 712,
+          "ready_hits": 625,
+          "bytes_scheduled": 68419584,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 5701.63200000003,
+          "modeled_elapsed_us": 41201.632000000194
+        },
+        {
+          "requests": 664,
+          "ready_hits": 569,
+          "bytes_scheduled": 74711040,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 6225.920000000048,
+          "modeled_elapsed_us": 39325.920000000166
+        },
+        {
+          "requests": 376,
+          "ready_hits": 281,
+          "bytes_scheduled": 74711040,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 6225.920000000034,
+          "modeled_elapsed_us": 24925.919999999962
+        },
+        {
+          "requests": 360,
+          "ready_hits": 295,
+          "bytes_scheduled": 51118080,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 4259.8400000000165,
+          "modeled_elapsed_us": 22159.839999999956
+        }
+      ],
+      "previous": [
+        {
+          "requests": 712,
+          "ready_hits": 625,
+          "bytes_scheduled": 68419584,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 5701.63200000003,
+          "modeled_elapsed_us": 41201.632000000194
+        },
+        {
+          "requests": 664,
+          "ready_hits": 569,
+          "bytes_scheduled": 74711040,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 6225.920000000048,
+          "modeled_elapsed_us": 39325.920000000166
+        },
+        {
+          "requests": 376,
+          "ready_hits": 281,
+          "bytes_scheduled": 74711040,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 6225.920000000034,
+          "modeled_elapsed_us": 24925.919999999962
+        },
+        {
+          "requests": 360,
+          "ready_hits": 295,
+          "bytes_scheduled": 51118080,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 4259.8400000000165,
+          "modeled_elapsed_us": 22159.839999999956
+        }
+      ],
+      "oracle": [
+        {
+          "requests": 712,
+          "ready_hits": 679,
+          "bytes_scheduled": 81002496,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 1921.4400000000091,
+          "modeled_elapsed_us": 37421.44000000005
+        },
+        {
+          "requests": 664,
+          "ready_hits": 636,
+          "bytes_scheduled": 83361792,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 1559.2960000000064,
+          "modeled_elapsed_us": 34659.29599999998
+        },
+        {
+          "requests": 376,
+          "ready_hits": 343,
+          "bytes_scheduled": 87293952,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 1818.047999999994,
+          "modeled_elapsed_us": 20518.04799999993
+        },
+        {
+          "requests": 360,
+          "ready_hits": 334,
+          "bytes_scheduled": 61341696,
+          "unused_prefetch_bytes_scheduled": 0,
+          "transfer_stall_us": 1531.6160000000104,
+          "modeled_elapsed_us": 19431.615999999955
+        }
+      ],
+      "topology": [
+        {
+          "requests": 712,
+          "ready_hits": 267,
+          "bytes_scheduled": 715653120,
+          "unused_prefetch_bytes_scheduled": 155713536,
+          "transfer_stall_us": 28273.439999999177,
+          "modeled_elapsed_us": 63773.439999999624
+        },
+        {
+          "requests": 664,
+          "ready_hits": 309,
+          "bytes_scheduled": 633864192,
+          "unused_prefetch_bytes_scheduled": 144703488,
+          "transfer_stall_us": 24134.495999999064,
+          "modeled_elapsed_us": 57234.495999999395
+        },
+        {
+          "requests": 376,
+          "ready_hits": 152,
+          "bytes_scheduled": 395575296,
+          "unused_prefetch_bytes_scheduled": 105381888,
+          "transfer_stall_us": 15529.600000000226,
+          "modeled_elapsed_us": 34229.6000000002
+        },
+        {
+          "requests": 360,
+          "ready_hits": 139,
+          "bytes_scheduled": 381419520,
+          "unused_prefetch_bytes_scheduled": 98304000,
+          "transfer_stall_us": 14436.38400000032,
+          "modeled_elapsed_us": 32336.38400000026
+        }
+      ],
+      "generic": [
+        {
+          "requests": 712,
+          "ready_hits": 390,
+          "bytes_scheduled": 487587840,
+          "unused_prefetch_bytes_scheduled": 73924608,
+          "transfer_stall_us": 21146.01599999986,
+          "modeled_elapsed_us": 56646.01600000023
+        },
+        {
+          "requests": 664,
+          "ready_hits": 315,
+          "bytes_scheduled": 482082816,
+          "unused_prefetch_bytes_scheduled": 60555264,
+          "transfer_stall_us": 21983.327999999863,
+          "modeled_elapsed_us": 55083.328000000154
+        },
+        {
+          "requests": 376,
+          "ready_hits": 172,
+          "bytes_scheduled": 324009984,
+          "unused_prefetch_bytes_scheduled": 76283904,
+          "transfer_stall_us": 13213.856000000318,
+          "modeled_elapsed_us": 31913.856000000254
+        },
+        {
+          "requests": 360,
+          "ready_hits": 251,
+          "bytes_scheduled": 134479872,
+          "unused_prefetch_bytes_scheduled": 12582912,
+          "transfer_stall_us": 6936.640000000063,
+          "modeled_elapsed_us": 24836.639999999996
+        }
+      ],
+      "flat_phase": [
+        {
+          "requests": 712,
+          "ready_hits": 275,
+          "bytes_scheduled": 712507392,
+          "unused_prefetch_bytes_scheduled": 156499968,
+          "transfer_stall_us": 28007.903999999133,
+          "modeled_elapsed_us": 63507.90399999957
+        },
+        {
+          "requests": 664,
+          "ready_hits": 293,
+          "bytes_scheduled": 653524992,
+          "unused_prefetch_bytes_scheduled": 152567808,
+          "transfer_stall_us": 25245.215999999036,
+          "modeled_elapsed_us": 58345.21599999938
+        },
+        {
+          "requests": 376,
+          "ready_hits": 163,
+          "bytes_scheduled": 375914496,
+          "unused_prefetch_bytes_scheduled": 99090432,
+          "transfer_stall_us": 14801.376000000259,
+          "modeled_elapsed_us": 33501.37600000022
+        },
+        {
+          "requests": 360,
+          "ready_hits": 139,
+          "bytes_scheduled": 375914496,
+          "unused_prefetch_bytes_scheduled": 93585408,
+          "transfer_stall_us": 14460.128000000319,
+          "modeled_elapsed_us": 32360.12800000026
+        }
+      ],
+      "C_RAGA": [
+        {
+          "requests": 712,
+          "ready_hits": 285,
+          "bytes_scheduled": 747110400,
+          "unused_prefetch_bytes_scheduled": 187170816,
+          "transfer_stall_us": 29343.999999999112,
+          "modeled_elapsed_us": 64843.99999999957
+        },
+        {
+          "requests": 664,
+          "ready_hits": 293,
+          "bytes_scheduled": 687341568,
+          "unused_prefetch_bytes_scheduled": 178520064,
+          "transfer_stall_us": 27597.72799999897,
+          "modeled_elapsed_us": 60697.72799999932
+        },
+        {
+          "requests": 376,
+          "ready_hits": 151,
+          "bytes_scheduled": 398721024,
+          "unused_prefetch_bytes_scheduled": 111673344,
+          "transfer_stall_us": 15995.136000000215,
+          "modeled_elapsed_us": 34695.136000000195
+        },
+        {
+          "requests": 360,
+          "ready_hits": 151,
+          "bytes_scheduled": 362545152,
+          "unused_prefetch_bytes_scheduled": 88080384,
+          "transfer_stall_us": 14566.368000000277,
+          "modeled_elapsed_us": 32466.368000000224
+        }
+      ],
+      "H_RAGA": [
+        {
+          "requests": 712,
+          "ready_hits": 261,
+          "bytes_scheduled": 755761152,
+          "unused_prefetch_bytes_scheduled": 198180864,
+          "transfer_stall_us": 29889.18399999913,
+          "modeled_elapsed_us": 65389.18399999957
+        },
+        {
+          "requests": 664,
+          "ready_hits": 301,
+          "bytes_scheduled": 648019968,
+          "unused_prefetch_bytes_scheduled": 146276352,
+          "transfer_stall_us": 24824.3199999991,
+          "modeled_elapsed_us": 57924.31999999945
+        },
+        {
+          "requests": 376,
+          "ready_hits": 157,
+          "bytes_scheduled": 384565248,
+          "unused_prefetch_bytes_scheduled": 100663296,
+          "transfer_stall_us": 15532.44800000021,
+          "modeled_elapsed_us": 34232.44800000018
+        },
+        {
+          "requests": 360,
+          "ready_hits": 140,
+          "bytes_scheduled": 354680832,
+          "unused_prefetch_bytes_scheduled": 82575360,
+          "transfer_stall_us": 14493.504000000275,
+          "modeled_elapsed_us": 32393.50400000022
+        }
+      ],
+      "C_TALA": [
+        {
+          "requests": 712,
+          "ready_hits": 275,
+          "bytes_scheduled": 712507392,
+          "unused_prefetch_bytes_scheduled": 156499968,
+          "transfer_stall_us": 28007.903999999133,
+          "modeled_elapsed_us": 63507.90399999957
+        },
+        {
+          "requests": 664,
+          "ready_hits": 293,
+          "bytes_scheduled": 653524992,
+          "unused_prefetch_bytes_scheduled": 152567808,
+          "transfer_stall_us": 25245.215999999036,
+          "modeled_elapsed_us": 58345.21599999938
+        },
+        {
+          "requests": 376,
+          "ready_hits": 163,
+          "bytes_scheduled": 375914496,
+          "unused_prefetch_bytes_scheduled": 99090432,
+          "transfer_stall_us": 14801.376000000259,
+          "modeled_elapsed_us": 33501.37600000022
+        },
+        {
+          "requests": 360,
+          "ready_hits": 139,
+          "bytes_scheduled": 375914496,
+          "unused_prefetch_bytes_scheduled": 93585408,
+          "transfer_stall_us": 14460.128000000319,
+          "modeled_elapsed_us": 32360.12800000026
+        }
+      ],
+      "H_TALA": [
+        {
+          "requests": 712,
+          "ready_hits": 270,
+          "bytes_scheduled": 719585280,
+          "unused_prefetch_bytes_scheduled": 159645696,
+          "transfer_stall_us": 28187.551999999156,
+          "modeled_elapsed_us": 63687.5519999996
+        },
+        {
+          "requests": 664,
+          "ready_hits": 300,
+          "bytes_scheduled": 646447104,
+          "unused_prefetch_bytes_scheduled": 148635648,
+          "transfer_stall_us": 24683.07199999902,
+          "modeled_elapsed_us": 57783.07199999937
+        },
+        {
+          "requests": 376,
+          "ready_hits": 154,
+          "bytes_scheduled": 396361728,
+          "unused_prefetch_bytes_scheduled": 106168320,
+          "transfer_stall_us": 15491.744000000228,
+          "modeled_elapsed_us": 34191.7440000002
+        },
+        {
+          "requests": 360,
+          "ready_hits": 140,
+          "bytes_scheduled": 383778816,
+          "unused_prefetch_bytes_scheduled": 100663296,
+          "transfer_stall_us": 14598.528000000308,
+          "modeled_elapsed_us": 32498.528000000257
+        }
+      ],
+      "C_FULL": [
+        {
+          "requests": 712,
+          "ready_hits": 276,
+          "bytes_scheduled": 749469696,
+          "unused_prefetch_bytes_scheduled": 191889408,
+          "transfer_stall_us": 29571.67999999911,
+          "modeled_elapsed_us": 65071.679999999564
+        },
+        {
+          "requests": 664,
+          "ready_hits": 294,
+          "bytes_scheduled": 692846592,
+          "unused_prefetch_bytes_scheduled": 184025088,
+          "transfer_stall_us": 27508.447999998963,
+          "modeled_elapsed_us": 60608.44799999931
+        },
+        {
+          "requests": 376,
+          "ready_hits": 149,
+          "bytes_scheduled": 393216000,
+          "unused_prefetch_bytes_scheduled": 103022592,
+          "transfer_stall_us": 15195.136000000231,
+          "modeled_elapsed_us": 33895.1360000002
+        },
+        {
+          "requests": 360,
+          "ready_hits": 143,
+          "bytes_scheduled": 367263744,
+          "unused_prefetch_bytes_scheduled": 86507520,
+          "transfer_stall_us": 14425.120000000305,
+          "modeled_elapsed_us": 32325.12000000025
+        }
+      ],
+      "H_FULL": [
+        {
+          "requests": 712,
+          "ready_hits": 274,
+          "bytes_scheduled": 710148096,
+          "unused_prefetch_bytes_scheduled": 168296448,
+          "transfer_stall_us": 27260.41599999912,
+          "modeled_elapsed_us": 62760.41599999957
+        },
+        {
+          "requests": 664,
+          "ready_hits": 299,
+          "bytes_scheduled": 655097856,
+          "unused_prefetch_bytes_scheduled": 150208512,
+          "transfer_stall_us": 24907.359999999066,
+          "modeled_elapsed_us": 58007.35999999941
+        },
+        {
+          "requests": 376,
+          "ready_hits": 150,
+          "bytes_scheduled": 393216000,
+          "unused_prefetch_bytes_scheduled": 103809024,
+          "transfer_stall_us": 15470.848000000206,
+          "modeled_elapsed_us": 34170.84800000018
+        },
+        {
+          "requests": 360,
+          "ready_hits": 142,
+          "bytes_scheduled": 368836608,
+          "unused_prefetch_bytes_scheduled": 88080384,
+          "transfer_stall_us": 14831.904000000233,
+          "modeled_elapsed_us": 32731.904000000188
+        }
+      ],
+      "CROSS": [
+        {
+          "requests": 712,
+          "ready_hits": 277,
+          "bytes_scheduled": 762052608,
+          "unused_prefetch_bytes_scheduled": 204472320,
+          "transfer_stall_us": 30068.831999999133,
+          "modeled_elapsed_us": 65568.83199999959
+        },
+        {
+          "requests": 664,
+          "ready_hits": 296,
+          "bytes_scheduled": 687341568,
+          "unused_prefetch_bytes_scheduled": 183238656,
+          "transfer_stall_us": 27487.551999998937,
+          "modeled_elapsed_us": 60587.55199999928
+        },
+        {
+          "requests": 376,
+          "ready_hits": 146,
+          "bytes_scheduled": 394002432,
+          "unused_prefetch_bytes_scheduled": 103809024,
+          "transfer_stall_us": 15364.064000000222,
+          "modeled_elapsed_us": 34064.064000000195
+        },
+        {
+          "requests": 360,
+          "ready_hits": 148,
+          "bytes_scheduled": 360185856,
+          "unused_prefetch_bytes_scheduled": 81788928,
+          "transfer_stall_us": 14142.080000000304,
+          "modeled_elapsed_us": 32042.080000000242
+        }
+      ],
+      "CROSS2": [
+        {
+          "requests": 712,
+          "ready_hits": 270,
+          "bytes_scheduled": 714080256,
+          "unused_prefetch_bytes_scheduled": 162791424,
+          "transfer_stall_us": 27611.839999999185,
+          "modeled_elapsed_us": 63111.839999999625
+        },
+        {
+          "requests": 664,
+          "ready_hits": 306,
+          "bytes_scheduled": 642514944,
+          "unused_prefetch_bytes_scheduled": 147062784,
+          "transfer_stall_us": 24562.17599999906,
+          "modeled_elapsed_us": 57662.1759999994
+        },
+        {
+          "requests": 376,
+          "ready_hits": 147,
+          "bytes_scheduled": 395575296,
+          "unused_prefetch_bytes_scheduled": 104595456,
+          "transfer_stall_us": 15636.384000000198,
+          "modeled_elapsed_us": 34336.38400000017
+        },
+        {
+          "requests": 360,
+          "ready_hits": 145,
+          "bytes_scheduled": 377487360,
+          "unused_prefetch_bytes_scheduled": 97517568,
+          "transfer_stall_us": 14863.520000000273,
+          "modeled_elapsed_us": 32763.520000000226
+        }
+      ]
+    }
+  }
+}

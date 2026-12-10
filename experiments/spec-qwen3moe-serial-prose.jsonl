@@ -1,0 +1,3 @@
+{"parity":true,"eos":false,"tokens":48,"base_ms":3048.58,"spec_ms":4054.37,"base_calls":47,"spec_calls":45,"proposed":15,"accepted":2,"rollbacks":5,"replay_calls":0,"checkpoint_bytes":0}
+{"parity":true,"eos":false,"tokens":48,"base_ms":3150.19,"spec_ms":4079.37,"base_calls":47,"spec_calls":45,"proposed":15,"accepted":2,"rollbacks":5,"replay_calls":0,"checkpoint_bytes":0}
+{"parity":true,"eos":false,"tokens":48,"base_ms":3284.8,"spec_ms":4253.03,"base_calls":47,"spec_calls":45,"proposed":15,"accepted":2,"rollbacks":5,"replay_calls":0,"checkpoint_bytes":0}

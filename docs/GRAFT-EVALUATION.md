@@ -1,0 +1,9 @@
+# Tiny-Moe × SmolLM graft evaluation
+
+The Drive donor `Bitnet-SmolLM-135M.Q3_K_M.gguf` was downloaded and independently inspected with gguf 0.19.0. It is **46,639,392 bytes** and has SHA-256 `00f66ea68ad42195ef48a60ee5f8f142c8a93a9b57b3c5fdb02a7f627b6c3298`. The submitted report identifies **46,639,104 bytes** and SHA-256 `b2f26ea280a6047691fd79be666a3a43fc3886471f1bd85bd44293ab7264fd5c`. These are not the same file. This does not imply that their tensor payloads differ: comparison requires the reported file or a manifest of its tensor hashes.
+
+The Drive donor declares Llama, has six layers, 50 tensors, hidden width 768 and FFN width 1024. All its tensors dequantized to finite values. Block 0's gate and up weights are Q3_K with GGML dimensions `[768,1024]`, down is Q4_K `[1024,768]`, and FFN norm is F32 `[768]`. This supports the *shape* of a separate residual donor FFN, not weight averaging with the wider Tiny-Moe experts. The inspected block lacks `blk.0.attn_norm.weight`; it should not be assumed to be a standalone stock Llama model.
+
+The report's alpha-zero control compares within one PyTorch reference. Without the reference source, exact token sequences and logits or the exact donor, this review did not independently reproduce the graft forward or alpha sweep. The reported alpha 0.05 holdout interval crosses zero, alpha 0.20 regressed held out, and the reference ran slower at alpha 0.05. Do not ship the graft for either quality or acceleration on this evidence.
+
+A decisive rerun needs the exact donor (or matching tensor hashes), reference source and token fixtures, then ungrafted-reference agreement with native quantized llama.cpp using predetermined metric tolerances. Keep alpha selection off the final holdout, and compare both quality and measured native latency. This study is independent of a no-second-GGUF proposer, which does not modify target logits.

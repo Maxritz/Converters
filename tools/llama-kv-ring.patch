@@ -1,0 +1,21 @@
+diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
+index 7acee23..27f0542 100644
+--- a/src/llama-kv-cache.cpp
++++ b/src/llama-kv-cache.cpp
+@@ -1035,6 +1035,16 @@ llama_kv_cache::slot_info llama_kv_cache::find_slot(const llama_ubatch & ubatch,
+ 
+         const auto & cells = v_cells[seq_to_stream[seq_id]];
+ 
++        // Single-sequence, single-token physical ring fast path. Never
++        // overwrite live cells: the caller must evict by logical position.
++        if (std::getenv("LLAMA_TEST_KV_RING") && n_seqs == 1 && n_tokens == 1 &&
++                ubatch.pos[0] >= 0 && cells.size() > 0) {
++            const uint32_t slot = uint32_t(ubatch.pos[0]) % cells.size();
++            if (cells.is_empty(slot)) {
++                res.idxs[s].push_back(slot);
++                continue;
++            }
++        }
+         uint32_t head_cur = v_heads[seq_to_stream[seq_id]];
+ 
+         // if we have enough unused cells before the current head ->

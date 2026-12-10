@@ -1,0 +1,90 @@
+{
+  "topology": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "generic": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "flat_phase": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "C_RAGA": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "H_RAGA": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "C_TALA": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "H_TALA": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "C_FULL": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "H_FULL": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "CROSS": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  },
+  "CROSS2": {
+    "exact_set_accuracy": 1.0,
+    "correct": 288,
+    "events": 288,
+    "run_scores": [
+      1.0
+    ]
+  }
+}

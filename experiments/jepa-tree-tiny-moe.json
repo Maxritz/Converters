@@ -1,0 +1,19 @@
+{
+  "windows": 69,
+  "training_windows": 370,
+  "node_cap": 4,
+  "token_tree": {
+    "accepted": 14,
+    "nodes": 155,
+    "multi_branch_windows": 31,
+    "covered_windows": 43,
+    "extra_tokens_per_window": 0.2028985507246377
+  },
+  "latent_tree": {
+    "accepted": 10,
+    "nodes": 154,
+    "multi_branch_windows": 30,
+    "covered_windows": 43,
+    "extra_tokens_per_window": 0.14492753623188406
+  }
+}

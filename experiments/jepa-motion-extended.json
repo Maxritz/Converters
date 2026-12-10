@@ -1,0 +1,48 @@
+{
+  "windows": 230,
+  "training_windows": 761,
+  "node_cap": 4,
+  "motion_bonus": 0.25,
+  "token_tree": {
+    "accepted": 90,
+    "nodes": 572,
+    "multi_branch_windows": 120,
+    "covered_windows": 153,
+    "extra_tokens_per_window": 0.391304347826087
+  },
+  "latent_tree": {
+    "accepted": 83,
+    "nodes": 562,
+    "multi_branch_windows": 106,
+    "covered_windows": 153,
+    "extra_tokens_per_window": 0.36086956521739133
+  },
+  "raaga_semantic": {
+    "accepted": 78,
+    "nodes": 572,
+    "multi_branch_windows": 124,
+    "covered_windows": 153,
+    "extra_tokens_per_window": 0.3391304347826087
+  },
+  "raaga_motion": {
+    "accepted": 82,
+    "nodes": 572,
+    "multi_branch_windows": 125,
+    "covered_windows": 153,
+    "extra_tokens_per_window": 0.3565217391304348
+  },
+  "raaga_blend": {
+    "accepted": 80,
+    "nodes": 572,
+    "multi_branch_windows": 123,
+    "covered_windows": 153,
+    "extra_tokens_per_window": 0.34782608695652173
+  },
+  "token_motion_blend": {
+    "accepted": 92,
+    "nodes": 572,
+    "multi_branch_windows": 120,
+    "covered_windows": 153,
+    "extra_tokens_per_window": 0.4
+  }
+}

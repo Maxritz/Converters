@@ -1,0 +1,380 @@
+{
+  "layer": 0,
+  "routed_experts": 16,
+  "fit": 384,
+  "test": 64,
+  "rows": [
+    {
+      "shape": "dense",
+      "layout": "native_order",
+      "neurons": 96,
+      "median_ms": 1.178078640625,
+      "relative_l2": 0.0,
+      "repeats_ms": [
+        1.178078640625,
+        1.158499046875,
+        1.3141308125
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "consecutive",
+      "neurons": 12,
+      "median_ms": 1.068334203125,
+      "relative_l2": 0.9071207046508789,
+      "repeats_ms": [
+        1.043027140625,
+        1.079576640625,
+        1.068334203125
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "consecutive",
+      "neurons": 24,
+      "median_ms": 1.9674918125,
+      "relative_l2": 0.8205183148384094,
+      "repeats_ms": [
+        1.970874015625,
+        1.91445709375,
+        1.9674918125
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "consecutive",
+      "neurons": 36,
+      "median_ms": 3.174382875,
+      "relative_l2": 0.7343809604644775,
+      "repeats_ms": [
+        3.174382875,
+        3.250079984375,
+        2.99181265625
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "consecutive",
+      "neurons": 48,
+      "median_ms": 3.998094984375,
+      "relative_l2": 0.625773549079895,
+      "repeats_ms": [
+        3.998094984375,
+        3.7425355,
+        4.626954421875
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "coactivation",
+      "neurons": 12,
+      "median_ms": 1.043666640625,
+      "relative_l2": 0.8818498849868774,
+      "repeats_ms": [
+        1.043666640625,
+        1.0270495625,
+        1.102362515625
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "coactivation",
+      "neurons": 24,
+      "median_ms": 2.168636265625,
+      "relative_l2": 0.7851418852806091,
+      "repeats_ms": [
+        2.168636265625,
+        2.117558421875,
+        2.230591203125
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "coarse",
+      "neurons": 24,
+      "median_ms": 2.366374890625,
+      "relative_l2": 0.8271474838256836,
+      "repeats_ms": [
+        2.332329265625,
+        2.366374890625,
+        2.437794765625
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "coactivation",
+      "neurons": 36,
+      "median_ms": 3.05686746875,
+      "relative_l2": 0.6924118399620056,
+      "repeats_ms": [
+        3.05686746875,
+        3.0610536875,
+        3.04334828125
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "coarse",
+      "neurons": 36,
+      "median_ms": 3.38468253125,
+      "relative_l2": 0.7532517910003662,
+      "repeats_ms": [
+        3.38468253125,
+        3.25884246875,
+        3.39655728125
+      ]
+    },
+    {
+      "shape": "triangle",
+      "layout": "coactivation",
+      "neurons": 48,
+      "median_ms": 4.203966953125,
+      "relative_l2": 0.5945730209350586,
+      "repeats_ms": [
+        3.9289993125,
+        4.203966953125,
+        4.213253359375
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "consecutive",
+      "neurons": 12,
+      "median_ms": 0.80350034375,
+      "relative_l2": 0.8945689797401428,
+      "repeats_ms": [
+        0.80350034375,
+        0.792321984375,
+        0.855115671875
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "consecutive",
+      "neurons": 24,
+      "median_ms": 1.385297109375,
+      "relative_l2": 0.8116734623908997,
+      "repeats_ms": [
+        1.3998490625,
+        1.375356484375,
+        1.385297109375
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "consecutive",
+      "neurons": 36,
+      "median_ms": 2.038685953125,
+      "relative_l2": 0.7245045900344849,
+      "repeats_ms": [
+        2.024779265625,
+        2.038685953125,
+        2.07403
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "consecutive",
+      "neurons": 48,
+      "median_ms": 2.680245671875,
+      "relative_l2": 0.6413931250572205,
+      "repeats_ms": [
+        2.64280084375,
+        2.680245671875,
+        2.8664701875
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "coactivation",
+      "neurons": 12,
+      "median_ms": 0.801903359375,
+      "relative_l2": 0.8932226300239563,
+      "repeats_ms": [
+        0.786055203125,
+        0.801903359375,
+        0.8203180625
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "coactivation",
+      "neurons": 24,
+      "median_ms": 1.47474640625,
+      "relative_l2": 0.7957791090011597,
+      "repeats_ms": [
+        1.404430546875,
+        1.47474640625,
+        1.532972875
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "coarse",
+      "neurons": 24,
+      "median_ms": 1.652196578125,
+      "relative_l2": 0.8101472854614258,
+      "repeats_ms": [
+        1.652196578125,
+        1.738683265625,
+        1.649023875
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "coactivation",
+      "neurons": 36,
+      "median_ms": 2.085685265625,
+      "relative_l2": 0.7051692605018616,
+      "repeats_ms": [
+        2.085685265625,
+        2.1020746875,
+        2.0646361875
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "coarse",
+      "neurons": 36,
+      "median_ms": 2.272961609375,
+      "relative_l2": 0.7331356406211853,
+      "repeats_ms": [
+        2.272961609375,
+        2.26483484375,
+        2.310623171875
+      ]
+    },
+    {
+      "shape": "rhombus",
+      "layout": "coactivation",
+      "neurons": 48,
+      "median_ms": 2.716544,
+      "relative_l2": 0.6076818108558655,
+      "repeats_ms": [
+        2.859438234375,
+        2.684507078125,
+        2.716544
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "consecutive",
+      "neurons": 12,
+      "median_ms": 0.63127859375,
+      "relative_l2": 0.9163753986358643,
+      "repeats_ms": [
+        0.63378821875,
+        0.63127859375,
+        0.622178234375
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "consecutive",
+      "neurons": 24,
+      "median_ms": 1.161717703125,
+      "relative_l2": 0.8137515187263489,
+      "repeats_ms": [
+        1.161717703125,
+        1.3051289375,
+        1.12534065625
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "consecutive",
+      "neurons": 36,
+      "median_ms": 1.718090265625,
+      "relative_l2": 0.7286364436149597,
+      "repeats_ms": [
+        1.71219675,
+        1.718090265625,
+        1.750638515625
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "consecutive",
+      "neurons": 48,
+      "median_ms": 2.2384024375,
+      "relative_l2": 0.645419180393219,
+      "repeats_ms": [
+        2.221203875,
+        2.30755790625,
+        2.2384024375
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coactivation",
+      "neurons": 12,
+      "median_ms": 0.656060359375,
+      "relative_l2": 0.909336507320404,
+      "repeats_ms": [
+        0.656060359375,
+        0.654688953125,
+        0.66004328125
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coactivation",
+      "neurons": 24,
+      "median_ms": 1.1055929375,
+      "relative_l2": 0.8190691471099854,
+      "repeats_ms": [
+        1.082853453125,
+        1.1055929375,
+        1.208922203125
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coarse",
+      "neurons": 24,
+      "median_ms": 1.321763703125,
+      "relative_l2": 0.8266322016716003,
+      "repeats_ms": [
+        1.275990125,
+        1.36250090625,
+        1.321763703125
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coactivation",
+      "neurons": 36,
+      "median_ms": 1.593470375,
+      "relative_l2": 0.7299922108650208,
+      "repeats_ms": [
+        1.526622015625,
+        1.593470375,
+        1.691856890625
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coarse",
+      "neurons": 36,
+      "median_ms": 1.8373534375,
+      "relative_l2": 0.7562885880470276,
+      "repeats_ms": [
+        1.83842296875,
+        1.8373534375,
+        1.78823690625
+      ]
+    },
+    {
+      "shape": "hexagon",
+      "layout": "coactivation",
+      "neurons": 48,
+      "median_ms": 2.401263734375,
+      "relative_l2": 0.6428423523902893,
+      "repeats_ms": [
+        2.029670390625,
+        2.401263734375,
+        2.506274015625
+      ]
+    }
+  ]
+}
